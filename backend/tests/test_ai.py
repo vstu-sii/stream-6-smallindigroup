@@ -238,3 +238,24 @@ def test_worker_retries_transport_with_same_key_and_only_one_new_attempt():
     )
     assert response.status_code == 502
     assert keys == ["chunk-1:attempt-1", "chunk-1:attempt-1", "chunk-1:attempt-2"]
+
+
+def test_child_io_failure_is_stopped_before_terminal_error(api, monkeypatch):
+    client, _ = api
+    process = Process()
+    process.returncode = None
+    communicate = process.communicate
+
+    async def broken_pipe(payload=None):
+        if not process.killed:
+            raise OSError("broken model pipe")
+        return await communicate(payload)
+
+    monkeypatch.setattr(process, "communicate", broken_pipe)
+    fake_process(monkeypatch, process)
+    response = client.post(
+        "/internal/ai/reviews/analyze", json=body(), headers=headers()
+    )
+    assert response.status_code == 503
+    assert process.killed
+    ai.validator("ErrorResponse").validate(response.json())
