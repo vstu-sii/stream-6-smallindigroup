@@ -1,0 +1,7 @@
+{
+  "mlx": "0.32.4",
+  "mlx-lm": "0.32.2",
+  "transformers": "5.23.0",
+  "PyYAML": "6.0.4",
+  "jsonschema": "4.26.0"
+}

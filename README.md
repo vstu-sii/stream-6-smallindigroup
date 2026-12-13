@@ -408,3 +408,18 @@ Render собирает корневой `Dockerfile` из ветки `lab2-deli
 Статус: локальные baseline и Qwen3-4B-4bit проверены: 180 генераций P0/P1/P2
 на 20 синтетических отзывах плюс smoke-запрос. [Таблицы результатов](docs/experiments/local-results.md).
 Облачные API для генерации не использовались. Модель пока не достигла всех целей качества продукта.
+
+## AI Engineer: лабораторная № 2
+
+Ветка `lab2-model-design` подготовлена от актуального командного `main` (`f201f3a`).
+
+- [AI-пайплайн, контроль качества и границы контекста](docs/ai-pipeline.md), [PlantUML](docs/ai-pipeline.puml).
+- [Решение по модели и цена](docs/model-candidates.md#решение-лабораторная--2).
+- [Спайки и сравнение моделей](docs/experiments/lab2.md), [выполненный ноутбук](docs/experiments/lab2.ipynb).
+- [Команды воспроизведения](experiments/lab2/README.md).
+- [AI OpenAPI](api/openapi.yaml), [Report OpenAPI](api/report.openapi.yaml).
+- [Сверка с командой и открытые стыки](docs/experiments/lab2-team-review.md).
+
+Локальные эксперименты не являются подключением модели к backend. Продуктовые
+пороги и полный 100-отзывный runtime проверяются отдельно; открытые замечания
+Product к хранению и неполным отчётам сохраняются до совместного ревью.
