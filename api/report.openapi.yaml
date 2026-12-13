@@ -1,23 +1,83 @@
 openapi: 3.1.0
 info:
-  title: Reviews Analyzer — Report API
-  version: 0.2.0-draft
-  description: Проект публичного контракта чтения результата разбора CSV.
+  title: Reviews Analyzer — Batch and Report API
+  version: 0.3.0
+  description: API проверки CSV, подтверждения пакета, запуска анализа и чтения результата.
 servers:
   - url: /
     description: Тот же источник, с которого открыт интерфейс продавца.
 security:
   - sellerSession: []
 paths:
+  /api/v1/batches/validate:
+    post:
+      operationId: validateBatchCsv
+      security: []
+      summary: Проверить CSV и получить состав пакета
+      requestBody:
+        $ref: '#/components/requestBodies/CSV'
+      responses:
+        '200':
+          description: Проверка выполнена. Сервер устанавливает cookie сессии, если её ещё нет.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preview'
+        '413': { description: Файл больше 1 МиБ. }
+        '422': { description: 'Файл пуст, неверно оформлен или превышает лимит строк.' }
+  /api/v1/batches:
+    post:
+      operationId: confirmBatch
+      summary: Сохранить корректные строки и подтвердить пакет
+      parameters:
+        - in: header
+          name: X-Confirmation-Key
+          required: true
+          schema: { type: string, format: uuid }
+          description: Повтор отправки того же файла с тем же ключом возвращает исходный пакет.
+      requestBody:
+        $ref: '#/components/requestBodies/CSV'
+      responses:
+        '201':
+          description: Пакет подтверждён.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [batch_id]
+                properties:
+                  batch_id: { type: string }
+        '401': { description: Сначала выполните проверку CSV в браузере. }
+        '409': { description: Конфликт ключа подтверждения или товара отзыва. }
+        '422': { description: Файл не содержит корректных строк или не проходит проверку. }
+  /api/v1/batches/{batch_id}:
+    parameters:
+      - $ref: '#/components/parameters/BatchId'
+    get:
+      operationId: getBatchStatus
+      summary: Прочитать состояние пакета
+      responses:
+        '200':
+          $ref: '#/components/responses/BatchStatus'
+        '401': { description: Требуется сессия. }
+        '404': { description: Пакет не найден. }
+  /api/v1/batches/{batch_id}/start:
+    parameters:
+      - $ref: '#/components/parameters/BatchId'
+    post:
+      operationId: startBatchAnalysis
+      summary: Поставить подтверждённый пакет в очередь
+      responses:
+        '202':
+          $ref: '#/components/responses/BatchStatus'
+        '401': { description: Требуется сессия. }
+        '404': { description: Пакет не найден. }
   /api/v1/batches/{batch_id}/report:
     get:
       operationId: getBatchReport
       summary: Получить готовый или неполный отчёт по пакету
       parameters:
-        - name: batch_id
-          in: path
-          required: true
-          schema: { type: string, minLength: 1 }
+        - $ref: '#/components/parameters/BatchId'
       responses:
         '200':
           description: Доступный результат обработки.
@@ -30,7 +90,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReportUnavailable'
+                $ref: '#/components/schemas/Error'
         '401':
           description: Требуется действующая сессия продавца.
         '409':
@@ -38,24 +98,92 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReportUnavailable'
+                $ref: '#/components/schemas/Error'
 components:
+  parameters:
+    BatchId:
+      name: batch_id
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[1-9][0-9]*$' }
+  requestBodies:
+    CSV:
+      required: true
+      description: UTF-8 CSV с заголовком и 1–100 строками данных.
+      content:
+        text/csv:
+          schema: { type: string }
+  responses:
+    BatchStatus:
+      description: Текущее состояние пакета.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BatchStatus'
   securitySchemes:
     sellerSession:
       type: apiKey
       in: cookie
       name: seller_session
-      description: Предлагаемый способ передавать сессию браузера. Отчёт доступен владельцу пакета.
+      description: Сессия браузера, создаваемая при проверке CSV. Пакеты доступны этой сессии.
   schemas:
+    Preview:
+      type: object
+      required: [accepted, rejected, errors, products]
+      properties:
+        accepted: { type: integer, minimum: 0 }
+        rejected: { type: integer, minimum: 0 }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [line, issues]
+            properties:
+              line: { type: integer, minimum: 1 }
+              issues:
+                type: array
+                items: { type: string }
+        products:
+          type: array
+          items:
+            type: object
+            required: [platform, product_id, review_count]
+            properties:
+              platform: { type: string }
+              product_id: { type: string }
+              review_count: { type: integer, minimum: 1 }
+    BatchStatus:
+      type: object
+      required: [batch_id, status, accepted, analyzed, unanalyzed, error_code]
+      properties:
+        batch_id: { type: string }
+        status:
+          type: string
+          enum: [confirmed, queued, running, completed, partial, failed]
+        accepted: { type: integer, minimum: 1 }
+        analyzed: { type: integer, minimum: 0 }
+        unanalyzed: { type: integer, minimum: 0 }
+        error_code: { type: [string, 'null'] }
     Report:
       type: object
       additionalProperties: false
-      required: [batch_id, incomplete, products]
+      required: [batch_id, incomplete, analyzed, unanalyzed, error_code, top, products]
       properties:
         batch_id: { type: string, minLength: 1 }
         incomplete:
           type: boolean
           description: Часть принятых отзывов требует проверки или осталась без результата разбора.
+        analyzed: { type: integer, minimum: 0 }
+        unanalyzed: { type: integer, minimum: 0 }
+        error_code: { type: [string, 'null'] }
+        top:
+          type: array
+          description: Ключи групп в порядке приоритета. Каждый ключ состоит из площадки, товара и кода проблемы.
+          items:
+            type: array
+            minItems: 3
+            maxItems: 3
+            items: { type: string }
         products:
           type: array
           items:
@@ -77,6 +205,14 @@ components:
           type: integer
           minimum: 0
           description: Число отзывов товара с suspicious=true.
+        flagged_reviews:
+          type: array
+          items:
+            type: object
+            required: [review_id, source_text]
+            properties:
+              review_id: { type: string }
+              source_text: { type: string }
         groups:
           type: array
           description: Группы уникальны по code внутри товара. Сортировка по серьёзности, затем по числу отзывов по убыванию.
@@ -113,10 +249,11 @@ components:
     ReviewEvidence:
       type: object
       additionalProperties: false
-      required: [review_id, text, start, end]
+      required: [review_id, text, start, end, source_text]
       properties:
         review_id: { type: string, minLength: 1 }
         text: { type: string, minLength: 1 }
+        source_text: { type: string, minLength: 1 }
         start:
           type: integer
           minimum: 0
@@ -125,12 +262,9 @@ components:
           type: integer
           minimum: 1
           description: Позиция после последнего символа цитаты.
-    ReportUnavailable:
+    Error:
       type: object
       additionalProperties: false
-      required: [code, message]
+      required: [detail]
       properties:
-        code:
-          type: string
-          enum: [BATCH_NOT_FOUND, REPORT_PENDING, REPORT_FAILED]
-        message: { type: string, minLength: 1 }
+        detail: { type: string, minLength: 1 }

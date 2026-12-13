@@ -1,0 +1,86 @@
+name: reviews-mvp
+
+x-app: &app
+  image: reviews-mvp:local
+  build: .
+
+x-health: &health
+  test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+  interval: 3s
+  timeout: 3s
+  retries: 20
+  start_period: 4s
+
+x-postgres-client: &postgres-client
+  PGHOST: db
+  PGDATABASE: reviews_mvp
+  PGUSER: reviews_mvp
+  PGPASSWORD: ${MVP_POSTGRES_PASSWORD:-reviews_mvp_local}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: reviews_mvp
+      POSTGRES_USER: reviews_mvp
+      POSTGRES_PASSWORD: ${MVP_POSTGRES_PASSWORD:-reviews_mvp_local}
+    networks: [data]
+    volumes:
+      - mvp_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "reviews_mvp", "-d", "reviews_mvp"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *app
+    command: ["python", "-m", "app.migrate"]
+    environment: *postgres-client
+    networks: [data]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  storage:
+    <<: *app
+    command: ["uvicorn", "app.storage:app", "--host", "0.0.0.0"]
+    environment: *postgres-client
+    networks: [default, data]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck: *health
+
+  worker:
+    <<: *app
+    command: ["uvicorn", "app.worker:app", "--host", "0.0.0.0"]
+    environment:
+      STORAGE_URL: http://storage:8000
+      AI_API_URL: ${AI_API_URL:-}
+      AI_API_TOKEN: ${AI_API_TOKEN:-}
+      AI_COST_PER_CALL_CAP_RUB: ${AI_COST_PER_CALL_CAP_RUB:-}
+    depends_on:
+      storage:
+        condition: service_healthy
+    healthcheck: *health
+
+  api:
+    <<: *app
+    environment:
+      STORAGE_URL: http://storage:8000
+      MVP_DIR: /app/mvp
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-0}
+    ports:
+      - "127.0.0.1:${MVP_PORT:-8000}:8000"
+    depends_on:
+      storage:
+        condition: service_healthy
+    healthcheck: *health
+
+networks:
+  data:
+    internal: true
+
+volumes:
+  mvp_data:

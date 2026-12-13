@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviews Analyzer · Разбор пакета</title>
+  <link rel="stylesheet" href="/prototype/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="mvp.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true">▥</span> Reviews Analyzer</a>
+    <a class="sample-link" href="/prototype/example.csv" download>Скачать пример CSV</a>
+  </header>
+  <main class="flow">
+    <section id="upload" aria-labelledby="upload-title">
+      <p class="eyebrow">Новый пакет</p>
+      <h1 id="upload-title">Загрузите отзывы</h1>
+      <p class="intro">Проверьте состав пакета перед анализом. В одном CSV может быть до 100 отзывов.</p>
+      <form class="card upload-card" id="upload-form">
+        <label class="file-heading" for="csv">CSV с отзывами</label>
+        <input id="csv" type="file" accept=".csv,text/csv" required>
+        <p id="file-status" class="notice" role="status">Wildberries, Ozon и Яндекс Маркет</p>
+        <div id="preview" hidden>
+          <h2>Проверка строк</h2>
+          <p id="preview-summary"></p>
+          <ul id="preview-products"></ul>
+          <ul id="row-errors"></ul>
+          <button type="submit" class="primary" id="confirm">Подтвердить состав</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="batch" aria-labelledby="batch-title" hidden>
+      <a class="back" href="./">Новый пакет</a>
+      <p class="eyebrow" id="batch-id"></p>
+      <h1 id="batch-title">Разбор отзывов</h1>
+      <div class="card detail">
+        <p class="notice" id="batch-status" role="status"></p>
+        <button type="button" class="primary" id="start" hidden>Начать анализ</button>
+        <button type="button" class="primary" id="refresh" hidden>Проверить состояние</button>
+      </div>
+      <div id="report" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

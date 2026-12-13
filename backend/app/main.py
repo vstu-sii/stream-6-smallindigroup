@@ -25,5 +25,13 @@ def health():
     return {"status": "ok"}
 
 
+if os.getenv("STORAGE_URL"):
+    from .batches import router
+
+    app.include_router(router)
+    if mvp_dir := os.getenv("MVP_DIR"):
+        app.mount("/mvp", StaticFiles(directory=Path(mvp_dir), html=True))
+
+
 if prototype_dir := os.getenv("PROTOTYPE_DIR"):
     app.mount("/prototype", StaticFiles(directory=Path(prototype_dir), html=True))

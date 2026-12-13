@@ -1,0 +1,17 @@
+.sample-link { color: #b6eee0; text-align: right; }
+.flow { max-width: 76rem; margin: 0 auto; padding: 2rem clamp(1rem, 5vw, 4rem); }
+.flow [hidden] { display: none; }
+#preview { margin-top: 1.15rem; }
+#preview-summary { margin-top: .3rem; }
+#preview-products, #row-errors { padding-left: 1.2rem; }
+.flow button { margin-top: .6rem; }
+#report { margin-top: 1.15rem; }
+.report-section { margin: 1.4rem 0 .65rem; }
+.report-card { margin-bottom: .8rem; }
+.report-card p { margin: .35rem 0; }
+.quote-source { white-space: pre-wrap; overflow-wrap: anywhere; }
+.quote { margin: .35rem 0 .65rem; }
+.flow details { margin: .65rem 0 .3rem; }
+.flow summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.severity-critical { background: #f9d5d9; color: #821623; }
+.error-text { color: #862d21; }

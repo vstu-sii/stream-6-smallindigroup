@@ -9,3 +9,11 @@
 !frontend/prototype/*.css
 !frontend/prototype/*.js
 !frontend/prototype/example.csv
+!frontend/mvp/
+!frontend/mvp/*.html
+!frontend/mvp/*.css
+!frontend/mvp/*.js
+!database/
+!database/schema.sql
+!migrations/
+!migrations/*.sql

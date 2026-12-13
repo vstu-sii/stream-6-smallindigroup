@@ -69,7 +69,7 @@ Endpoint `/health` возвращает:
 
 Этот endpoint подтверждает доступность HTTP-приложения, но пока не проверяет соединение с PostgreSQL или внешними сервисами.
 
-PostgreSQL разворачивается как отдельный контейнер и подготавливает инфраструктуру для будущего хранения отзывов, результатов анализа и связанных сущностей.
+В контуре лабы 3 PostgreSQL хранит подтверждённые пакеты, задания, разобранные отзывы и группы проблем. Маршруты загрузки, запуска и чтения результата перечислены в [контракте API](api/report.openapi.yaml).
 
 ## Структура репозитория
 
@@ -84,8 +84,10 @@ stream-6-smallindigroup/
 │
 ├── backend/
 │   ├── app/
-│   │   ├── __init__.py
-│   │   └── main.py                # FastAPI-приложение
+│   │   ├── main.py                # FastAPI-приложение
+│   │   ├── batches.py            # Публичное API пакетов
+│   │   ├── storage.py            # Хранение отзывов, заданий и отчётов
+│   │   └── worker.py             # Воркер разбора
 │   ├── tests/
 │   │   ├── test_main.py           # Тесты API
 │   │   └── test_golden_dataset.py # Проверка формата и покрытия golden dataset
@@ -97,9 +99,12 @@ stream-6-smallindigroup/
 ├── front/                         # Frontend (будущая разработка)
 │   └── .gitkeep                   # Сохранение пустой папки в Git
 ├── frontend/prototype/            # Интерактивные экраны лабы 2, CSV и скриншоты
+├── frontend/mvp/                  # UI лабы 3, работающий с API
 ├── database/                     # Схема PostgreSQL, ERD и начальная миграция
+├── migrations/                   # Изменения схемы после исходной версии лабы 2
 ├── api/                          # OpenAPI-контракты модели и отчёта
 ├── tests/evals/                   # Evals-раннер по golden dataset и пороги CI
+├── tests/integration/             # Сквозная проверка API, воркера и БД
 │
 ├── docs/
 │   ├── prd.md                     # Сегмент, боли и требования к продукту
@@ -125,7 +130,8 @@ stream-6-smallindigroup/
 │
 ├── .env.example                   # Шаблон переменных окружения
 ├── .gitignore
-├── compose.yaml                   # Сервисы локальной среды
+├── compose.yml                    # Рабочий контур лабы 3
+├── compose.lab1.yml              # Сервисы лабы 1
 ├── compose.dev.yml                # Dev-стенд лабы 2
 ├── Dockerfile                    # Образ Render с API и UI-прототипом
 ├── Dockerfile.dockerignore       # Файлы, доступные сборке образа Render
@@ -135,6 +141,20 @@ stream-6-smallindigroup/
 ```
 
 Структура будет расширяться по мере реализации бизнес-логики, интеграций с источниками отзывов и AI-компонентов.
+
+## Лабораторная № 3 · Delivery
+
+Из корня репозитория запустите `docker compose up -d --build --wait` и откройте [локальный MVP](http://127.0.0.1:8000/mvp/). Веб-интерфейс проверяет CSV через API, показывает состав пакета и позволяет отдельно запустить анализ. База и воркер сохраняют результат, который доступен по тому же адресу после перезагрузки страницы.
+
+Чтобы провести разбор рабочей моделью, укажите её базовый URL в `AI_API_URL` и внутренний токен при необходимости. При пустом `AI_API_URL` импорт и подтверждение работают, а запущенное задание сообщает, что модель ещё не подключена.
+
+Для проверки сквозного сценария с тестовыми ответами:
+
+```bash
+docker compose --env-file .env.example -f compose.yml -f tests/integration/compose.fixture.yml up -d --build --wait
+```
+
+Этот вариант отвечает по эталонным примерам Quality и предназначен для интеграционных тестов. Подробности подключения сервиса модели и результаты прогона описаны в [docs/agent-workflow.md](docs/agent-workflow.md). Контракт браузерного API находится в [api/report.openapi.yaml](api/report.openapi.yaml).
 
 ## Лабораторная № 2 · Delivery
 
@@ -177,15 +197,15 @@ cd stream-6-smallindigroup
 **2. Запустить контейнеры из корня репозитория:**
 
 ```bash
-docker compose up -d
+docker compose -f compose.lab1.yml up -d
 ```
 
-При первом запуске Compose собирает образ FastAPI и запускает PostgreSQL с настройками по умолчанию. После обновления кода пересоберите образ командой `docker compose up --build -d`.
+При первом запуске Compose собирает образ FastAPI и запускает PostgreSQL с настройками по умолчанию. После обновления кода пересоберите образ командой `docker compose -f compose.lab1.yml up --build -d`.
 
 **3. Проверить состояние сервисов:**
 
 ```bash
-docker compose ps
+docker compose -f compose.lab1.yml ps
 ```
 
 Контейнер API должен быть в состоянии `Up`, а PostgreSQL — в состоянии `Up (healthy)`.
@@ -201,25 +221,25 @@ docker compose ps
 Просмотр логов:
 
 ```bash
-docker compose logs -f
+docker compose -f compose.lab1.yml logs -f
 ```
 
 Перезапуск:
 
 ```bash
-docker compose restart
+docker compose -f compose.lab1.yml restart
 ```
 
 Остановка:
 
 ```bash
-docker compose down
+docker compose -f compose.lab1.yml down
 ```
 
 Остановка с удалением томов:
 
 ```bash
-docker compose down -v
+docker compose -f compose.lab1.yml down -v
 ```
 
 **Внимание:** последний вариант удаляет локальные данные PostgreSQL, хранящиеся в томе Compose.
@@ -384,7 +404,7 @@ Render собирает корневой `Dockerfile` из ветки `lab2-deli
 
 ## Статус проекта
 
-**Лабораторная № 2 — Проектирование системы.** Артефакты Delivery описывают MVP и дают локальное окружение для следующего этапа.
+**Лабораторная № 3 — Прототипирование MVP.** Локальный контур поддерживает загрузку, подтверждение и чтение сохранённого отчёта. Публичный MVP ждёт подключения сервиса модели.
 
 Готовность инфраструктуры оценивается по следующим критериям:
 
@@ -394,8 +414,6 @@ Render собирает корневой `Dockerfile` из ветки `lab2-deli
 - CI успешно выполняется на Pull Request.
 - Приложение доступно по публичному URL.
 - Процедура развёртывания задокументирована.
-
-Развитие системы анализа отзывов будет выполняться в последующих лабораторных работах.
 
 ## AI Engineer: лабораторная № 1
 

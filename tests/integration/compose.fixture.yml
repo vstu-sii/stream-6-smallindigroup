@@ -1,0 +1,22 @@
+services:
+  worker:
+    environment:
+      AI_API_URL: http://model-fixture:8000
+      AI_API_TOKEN: ""
+      AI_COST_PER_CALL_CAP_RUB: "0"
+    depends_on:
+      model-fixture:
+        condition: service_healthy
+
+  model-fixture:
+    image: reviews-mvp:local
+    pull_policy: never
+    command: ["uvicorn", "fixture_model:app", "--app-dir", "/fixture", "--host", "0.0.0.0"]
+    volumes:
+      - ./tests/integration/fixture_model.py:/fixture/fixture_model.py:ro
+      - ./docs/quality/golden-dataset:/golden:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

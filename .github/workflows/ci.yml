@@ -42,3 +42,27 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t reviews-analyzer:ci .
+
+  integration:
+    name: CSV to saved report
+    runs-on: ubuntu-latest
+    env:
+      MVP_TEST_URL: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - name: Start stack with contract fixture
+        run: docker compose --env-file .env.example -f compose.yml -f tests/integration/compose.fixture.yml up -d --build --wait --wait-timeout 120
+      - name: Verify the HTTP chain and persisted reports
+        run: python -m pytest tests/integration -v
+      - name: Container logs
+        if: failure()
+        run: docker compose --env-file .env.example -f compose.yml -f tests/integration/compose.fixture.yml logs
+      - name: Stop test stack
+        if: always()
+        run: docker compose --env-file .env.example -f compose.yml -f tests/integration/compose.fixture.yml down -v
