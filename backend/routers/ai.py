@@ -204,21 +204,12 @@ class Service:
                     if k in response.headers
                 },
             )
-        except httpx.TimeoutException:
+        except (httpx.TimeoutException, httpx.NetworkError):
             # Closing the connection does not prove remote generation stopped.
             return error(
                 "REQUEST_IN_PROGRESS",
                 "Статус upstream неизвестен; повторите доставку с прежним ключом.",
                 409,
-                body["batch_id"],
-                True,
-                1000,
-            )
-        except httpx.ConnectError:
-            return error(
-                "MODEL_UNAVAILABLE",
-                "Upstream недоступен.",
-                503,
                 body["batch_id"],
                 True,
                 1000,
@@ -339,6 +330,14 @@ class Service:
                 body["batch_id"],
                 True,
             )
+        finally:
+            # Even an I/O failure must not leave a GPU job running behind a terminal error.
+            if process and process.returncode is None:
+                try:
+                    process.kill()
+                except ProcessLookupError:
+                    pass
+                await process.communicate()
         self.store.finish(key_hash, response.status_code, json.loads(response.body))
         return response
 

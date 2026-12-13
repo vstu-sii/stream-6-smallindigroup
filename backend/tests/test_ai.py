@@ -175,7 +175,8 @@ def test_pending_poll_and_capacity_do_not_duplicate_generation(api, monkeypatch)
     assert len(calls) == 1
 
 
-def test_proxy_timeout_preserves_remote_attempt_key(api, monkeypatch):
+@pytest.mark.parametrize("network_error", [httpx.ReadTimeout, httpx.ConnectError])
+def test_proxy_timeout_preserves_remote_attempt_key(api, monkeypatch, network_error):
     client, svc = api
     svc.mode = "proxy"
     monkeypatch.setenv("AI_UPSTREAM_URL", "https://model.example")
@@ -184,7 +185,7 @@ def test_proxy_timeout_preserves_remote_attempt_key(api, monkeypatch):
 
     async def post(self, url, **kwargs):
         seen.append(kwargs["headers"]["Idempotency-Key"])
-        raise httpx.ReadTimeout("network timeout")
+        raise network_error("network timeout")
 
     monkeypatch.setattr(httpx.AsyncClient, "post", post)
     response = client.post(
