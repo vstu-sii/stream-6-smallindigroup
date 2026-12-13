@@ -16,3 +16,7 @@ htmlcov/
 
 # Local inference runtime and model weights
 .local-llm/
+
+# Runtime state and local traces (may contain review text)
+.runtime/
+.env.ai

@@ -1,0 +1,9 @@
+{
+  "n_calls": 23,
+  "input_tokens": 20192,
+  "output_tokens": 1765,
+  "mean_http_latency_seconds": 8.632877960173493,
+  "p95_http_latency_seconds": 9.455607415991835,
+  "sum_http_latency_seconds": 198.55619308399037,
+  "cloud_api_cost_rub": 0
+}

@@ -423,3 +423,17 @@ Render собирает корневой `Dockerfile` из ветки `lab2-deli
 Локальные эксперименты не являются подключением модели к backend. Продуктовые
 пороги и полный 100-отзывный runtime проверяются отдельно; открытые замечания
 Product к хранению и неполным отчётам сохраняются до совместного ревью.
+
+## AI Engineer: лабораторная № 3
+
+Ветка `lab3-model-prototype` (зависит от Lab2 `lab2-model-design`).
+
+- [Запуск рабочего POST /internal/ai/reviews/analyze, Docker, env и Render](docs/model-service.md).
+- [Baseline Qwen3-4B-4bit](ml/models/baseline.py), [async endpoint](backend/routers/ai.py), [клиент worker с retry](ml/client.py).
+- [SDK-трассировка и локальный dashboard](ml/tracing/), [.env.ai.example](.env.ai.example), [Dockerfile.ai](Dockerfile.ai), [Compose AI](compose.ai.yml).
+- [Реальные HTTP-evals и выводы](docs/experiments/lab3.md), [выполненный notebook](docs/experiments/lab3.ipynb), [команда воспроизведения](experiments/lab3/README.md).
+
+Docker HTTP-прокси проверен с реальным MLX на Mac. Для вызова из Render нужен
+доступный HTTPS ingress модельного хоста и настройка секретов Delivery;
+действующий прод-сервис этим PR не переключается. Baseline не прошёл PRD-гейты
+качества; это измеренная исходная точка, не заявление о готовности полного MVP.
