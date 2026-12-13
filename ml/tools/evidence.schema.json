@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence.verify/v1 input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["text", "quotes"],
+  "properties": {
+    "text": {"type": "string", "maxLength": 4000},
+    "quotes": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 4000}}
+  },
+  "x-required-capability": "evidence.verify",
+  "x-timeout-seconds": 2,
+  "x-side-effects": [],
+  "x-output": {"version": "evidence.verify/v1", "valid": "boolean", "spans": "array of exact Unicode code-point [start,end) spans; -1/-1 if absent"}
+}

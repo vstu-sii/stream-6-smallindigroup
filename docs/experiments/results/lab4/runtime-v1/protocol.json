@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "experiments/lab4/runtime_smoke.py": "86ba98f6ee7f0d890074310fbbeb72389f762d1f42494f77ed697534c1dfe188",
+    "ml/models/candidate_v4.py": "8630ea35fef5dee2a38681041b716d07f58f305712553348e0a602119fc58b8a",
+    "ml/models/extraction_cache.py": "3bbf0fbe4fa55f79540a3c8bc6be62e485f2408c26e85c637d3c24b3eb3099a8",
+    "backend/routers/ai.py": "84d2bfebe4cbe661a4d23a3d602f0653d24bfb9bbfd877c34a32781e437c600c",
+    "api/openapi.yaml": "d7633e2efef37a6807d6399437792f7723c2b73f6973a84ce6df45b5a98c2d98"
+  },
+  "model_revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+  "model_python": "existing local MLX venv",
+  "cloud_api_cost_rub": 0
+}

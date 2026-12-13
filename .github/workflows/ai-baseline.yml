@@ -1,9 +1,9 @@
 name: AI baseline
 on:
   pull_request:
-    branches: [main, lab2-model-design]
+    branches: [main, lab2-model-design, lab3-model-prototype]
   push:
-    branches: [lab3-model-prototype]
+    branches: [lab3-model-prototype, lab4-model-infrastructure]
 jobs:
   model-contract:
     name: AI contract and Docker
@@ -14,8 +14,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements-dev.txt openapi-spec-validator==0.9.0
-      - run: python -m ruff check ml backend/routers backend/model_app.py experiments/lab3
-      - run: python -m ruff format --check ml backend/routers backend/model_app.py experiments/lab3
+      - run: python -m ruff check ml backend/routers backend/model_app.py experiments/lab3 experiments/lab4
+      - run: python -m ruff format --check ml backend/routers backend/model_app.py experiments/lab3 experiments/lab4
       - run: python experiments/lab2/check_contract.py
-      - run: python -m pytest backend/tests/test_ai.py backend/tests/test_relay.py -v
+      - run: python -m pytest backend/tests/test_ai.py backend/tests/test_relay.py experiments/lab4/test_tool.py experiments/lab4/test_cache.py experiments/lab4/test_pipeline.py -v
+      - run: python experiments/lab4/report.py > /tmp/lab4-verified.json
       - run: docker build -f Dockerfile.ai -t reviews-analyzer-ai:ci .

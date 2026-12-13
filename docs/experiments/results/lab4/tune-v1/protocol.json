@@ -1,0 +1,34 @@
+{
+  "dataset_sha256": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+  "diagnostic_sha256": "5f92b2476a1f0578ab61f9b77f6f10223605aeff9357c8b13d074895c2afb249",
+  "runner_sha256": "d278956f33ae9a4ba32237ed621044aea8660a3e5e28f33173cbef46904b25ef",
+  "tool_sha256": "a4473853e1e04bd57dda95361aabce28bf73e0e365d34d7c9d61bbe5fefede18",
+  "tool_client_sha256": "a32ba0f15b2fbb24d992d49933a8fae943ca4160c8ac160365f40209384e2e93",
+  "prompt_sha256": {
+    "a": "a5e7f3d1583d3bc2d120c8e6f68c02ffae646c2ab40d0e52c3fb436a936ff1fc",
+    "b": "852e83f743238ef82bcc6a06da5aabe2f2a5e8954573907e13faeaa5196dce81",
+    "c": "a0cd28b3b18fda14d66611733ba8ecfad50311769995d5fbaa404bc8c3018bbe"
+  },
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "weights_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+  "temperature": 0,
+  "seed": 0,
+  "thinking": false,
+  "max_output_tokens": 800,
+  "arms": [
+    "a",
+    "b",
+    "c"
+  ],
+  "split": "tune",
+  "network_during_inference": false,
+  "cloud_api_cost_rub": 0,
+  "environment": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0",
+    "jsonschema": "4.26.0"
+  },
+  "policy": "Same inputs, schema, literal tool; rotating arm order. No JSON repair or label mutation. Existing test is reused development benchmark; diagnostic needs human Quality review."
+}

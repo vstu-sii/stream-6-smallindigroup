@@ -1,0 +1,773 @@
+{
+  "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+  "observations": [
+    {
+      "case": "cold",
+      "http_status": 200,
+      "latency_seconds": 30.92326479195617,
+      "result": {
+        "batch_id": "lab4-cache-synthetic",
+        "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+        "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+        "results": [
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "description_mismatch",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Сверить свойства полученного изделия с описанием карточки.",
+                "evidence": [
+                  {
+                    "text": "В описании про огнестойкость ни слова, но такого не ждёшь.",
+                    "start": 67,
+                    "end": 125
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Искра от камина — и плед вспыхнул за секунду, еле успели затушить.",
+                    "start": 0,
+                    "end": 66
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "wildberries",
+            "review_id": "rv-0028",
+            "product_id": "WB-PLAID-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0029",
+            "product_id": "OZ-KIDSHOODIE-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "После полотенца у дочки сыпь на щеках.",
+                    "start": 0,
+                    "end": 38
+                  },
+                  {
+                    "text": "Врач сказал — контактная реакция, на другое полотенце такого нет.",
+                    "start": 39,
+                    "end": 104
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "yandex_market",
+            "review_id": "rv-0030",
+            "product_id": "YM-KIDSTOWEL-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0031",
+            "product_id": "OZ-KIDSBLANKET-01"
+          }
+        ]
+      }
+    },
+    {
+      "case": "same_key",
+      "http_status": 200,
+      "latency_seconds": 0.012156459037214518,
+      "result": {
+        "batch_id": "lab4-cache-synthetic",
+        "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+        "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+        "results": [
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "description_mismatch",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Сверить свойства полученного изделия с описанием карточки.",
+                "evidence": [
+                  {
+                    "text": "В описании про огнестойкость ни слова, но такого не ждёшь.",
+                    "start": 67,
+                    "end": 125
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Искра от камина — и плед вспыхнул за секунду, еле успели затушить.",
+                    "start": 0,
+                    "end": 66
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "wildberries",
+            "review_id": "rv-0028",
+            "product_id": "WB-PLAID-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0029",
+            "product_id": "OZ-KIDSHOODIE-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "После полотенца у дочки сыпь на щеках.",
+                    "start": 0,
+                    "end": 38
+                  },
+                  {
+                    "text": "Врач сказал — контактная реакция, на другое полотенце такого нет.",
+                    "start": 39,
+                    "end": 104
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "yandex_market",
+            "review_id": "rv-0030",
+            "product_id": "YM-KIDSTOWEL-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0031",
+            "product_id": "OZ-KIDSBLANKET-01"
+          }
+        ]
+      }
+    },
+    {
+      "case": "new_attempt_cached",
+      "http_status": 200,
+      "latency_seconds": 0.4520928750280291,
+      "result": {
+        "batch_id": "lab4-cache-synthetic",
+        "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+        "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+        "results": [
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "description_mismatch",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Сверить свойства полученного изделия с описанием карточки.",
+                "evidence": [
+                  {
+                    "text": "В описании про огнестойкость ни слова, но такого не ждёшь.",
+                    "start": 67,
+                    "end": 125
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Искра от камина — и плед вспыхнул за секунду, еле успели затушить.",
+                    "start": 0,
+                    "end": 66
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "wildberries",
+            "review_id": "rv-0028",
+            "product_id": "WB-PLAID-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0029",
+            "product_id": "OZ-KIDSHOODIE-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "После полотенца у дочки сыпь на щеках.",
+                    "start": 0,
+                    "end": 38
+                  },
+                  {
+                    "text": "Врач сказал — контактная реакция, на другое полотенце такого нет.",
+                    "start": 39,
+                    "end": 104
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "yandex_market",
+            "review_id": "rv-0030",
+            "product_id": "YM-KIDSTOWEL-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0031",
+            "product_id": "OZ-KIDSBLANKET-01"
+          }
+        ]
+      }
+    },
+    {
+      "case": "restart_cached",
+      "http_status": 200,
+      "latency_seconds": 0.41637312492821366,
+      "result": {
+        "batch_id": "lab4-cache-synthetic",
+        "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+        "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+        "results": [
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "description_mismatch",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Сверить свойства полученного изделия с описанием карточки.",
+                "evidence": [
+                  {
+                    "text": "В описании про огнестойкость ни слова, но такого не ждёшь.",
+                    "start": 67,
+                    "end": 125
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Искра от камина — и плед вспыхнул за секунду, еле успели затушить.",
+                    "start": 0,
+                    "end": 66
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "wildberries",
+            "review_id": "rv-0028",
+            "product_id": "WB-PLAID-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0029",
+            "product_id": "OZ-KIDSHOODIE-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "После полотенца у дочки сыпь на щеках.",
+                    "start": 0,
+                    "end": 38
+                  },
+                  {
+                    "text": "Врач сказал — контактная реакция, на другое полотенце такого нет.",
+                    "start": 39,
+                    "end": 104
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "yandex_market",
+            "review_id": "rv-0030",
+            "product_id": "YM-KIDSTOWEL-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0031",
+            "product_id": "OZ-KIDSBLANKET-01"
+          }
+        ]
+      }
+    },
+    {
+      "case": "different_batch_no_cache",
+      "http_status": 200,
+      "latency_seconds": 29.898673082934693,
+      "result": {
+        "batch_id": "lab4-other-batch",
+        "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+        "prompt_version": "lab4-validated-policy@c15da1dd1017411a",
+        "results": [
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "description_mismatch",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Сверить свойства полученного изделия с описанием карточки.",
+                "evidence": [
+                  {
+                    "text": "В описании про огнестойкость ни слова, но такого не ждёшь.",
+                    "start": 67,
+                    "end": 125
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Искра от камина — и плед вспыхнул за секунду, еле успели затушить.",
+                    "start": 0,
+                    "end": 66
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "wildberries",
+            "review_id": "rv-0028",
+            "product_id": "WB-PLAID-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Шнурок на капюшоне длинный и без фиксатора — сын зацепился им на горке.",
+                    "start": 0,
+                    "end": 71
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0029",
+            "product_id": "OZ-KIDSHOODIE-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "После полотенца у дочки сыпь на щеках.",
+                    "start": 0,
+                    "end": 38
+                  },
+                  {
+                    "text": "Врач сказал — контактная реакция, на другое полотенце такого нет.",
+                    "start": 39,
+                    "end": 104
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "yandex_market",
+            "review_id": "rv-0030",
+            "product_id": "YM-KIDSTOWEL-01"
+          },
+          {
+            "sentiment": "negative",
+            "problems": [
+              {
+                "code": "defect_after_use",
+                "severity": "medium",
+                "owner": "seller",
+                "suggested_action": "Проверить описанное повреждение и условия использования.",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ]
+              },
+              {
+                "code": "safety_hazard",
+                "severity": "critical",
+                "owner": "seller",
+                "evidence": [
+                  {
+                    "text": "Через неделю наполнитель полез через шов, малыш успел засунуть комочек в рот.",
+                    "start": 0,
+                    "end": 77
+                  }
+                ],
+                "suggested_action": "Проверить риск для здоровья и передать человеку для срочного рассмотрения."
+              }
+            ],
+            "suspicious": false,
+            "has_instruction": false,
+            "status": "analyzed",
+            "platform": "ozon",
+            "review_id": "rv-0031",
+            "product_id": "OZ-KIDSBLANKET-01"
+          }
+        ]
+      }
+    }
+  ],
+  "unauthorized_status": 401,
+  "sdk_generation_spans": 16,
+  "sdk_cache_hit_spans": 8,
+  "input_tokens": 14192,
+  "output_tokens": 504,
+  "cloud_api_cost_rub": 0,
+  "render_changed": false,
+  "all_results_identical": true
+}

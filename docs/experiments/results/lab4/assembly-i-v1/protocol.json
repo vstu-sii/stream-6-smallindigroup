@@ -1,0 +1,32 @@
+{
+  "source_sha256": {
+    "experiments/lab4/replay_assembly.py": "b80e6500797f192077b60e84e80068bf94c084e3dffb8aa0f04d76ef3140b60d",
+    "ml/models/pipeline_v4i.py": "33a766dfaabce7ff161848cae96f1ca49e3a846e3cc1ba7c8db7aa546e5fd8d5",
+    "ml/models/pipeline_v4h.py": "f006f032d1743f8c6d4d916d6c84b09982c2b3ac4e6c3f4ecbc2c82ec27619f2",
+    "ml/models/pipeline_v4f.py": "b84324c63e4e729a32ebc6ee2354058d91ca9fa5b7f8d8e9cdc2a3f228bbd8fa",
+    "ml/models/pipeline_v4.py": "553416f5323e8d3d60065c0c0fbeb1ed2d45dbbcfaa6dc51fb6bc51792324d90",
+    "ml/tools/source.py": "1f77214627458302aec4e9d07ee4fec51774e5ee7cf68a6338fa7bba45f2ee67",
+    "ml/tools/evidence.py": "a4473853e1e04bd57dda95361aabce28bf73e0e365d34d7c9d61bbe5fefede18",
+    "ml/tools/client.py": "a32ba0f15b2fbb24d992d49933a8fae943ca4160c8ac160365f40209384e2e93",
+    "docs/experiments/results/lab4/tune-f-v1/responses.jsonl": "f3a70ec409bbcd4ed5b0f21f622d2841a73f38c41b3ad39a0112d08e4a3eeba5",
+    "docs/experiments/results/lab4/final-f-v1/responses.jsonl": "c74aa2e028f77947156f12a039ba92e24f57ecf0bb0680020fb2e68a976798ce",
+    "ml/prompts_v2/a-baseline.txt": "a5e7f3d1583d3bc2d120c8e6f68c02ffae646c2ab40d0e52c3fb436a936ff1fc",
+    "ml/prompts_v2/b-safety.txt": "852e83f743238ef82bcc6a06da5aabe2f2a5e8954573907e13faeaa5196dce81",
+    "ml/prompts_v2/c-compact.txt": "a0cd28b3b18fda14d66611733ba8ecfad50311769995d5fbaa404bc8c3018bbe",
+    "ml/prompts_v2/d-ordinary.txt": "cb823ad7a89019c0943b2913b445c9ffe6c30338e4759902644122381e3a1eb4",
+    "ml/prompts_v2/d-safety-triage.txt": "e66deb38ac24f03ee0296a0340669704980b2b42ed04ef1ee0d814944112c4e3",
+    "ml/prompts_v2/e-ordinary.txt": "13106b50385b522c6607ecd55b0306c14575af591181f389196b03355d339eae",
+    "ml/prompts_v2/e-safety-triage.txt": "aeae0f0f7e81132f4182f782db8829155edcbca13b90fd10715a5960945cf171",
+    "ml/prompts_v2/f-ordinary.txt": "cbe8a140187f8ee79001f66bafbf3dee91e9db2e2a81f4b3fbe72ff78cd7fc7c",
+    "ml/prompts_v2/f-safety-triage.txt": "aeae0f0f7e81132f4182f782db8829155edcbca13b90fd10715a5960945cf171",
+    "ml/prompts_v2/h-ordinary.txt": "4c446c8c3237490f047bf231f08c76c451c1556e8a1d9c3081fc47a58efbda21",
+    "ml/prompts_v2/h-safety-triage.txt": "aeae0f0f7e81132f4182f782db8829155edcbca13b90fd10715a5960945cf171"
+  },
+  "candidate_version": "lab4-validated-policy@c15da1dd1017411a",
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "new_generation_calls": 0,
+  "reused_real_generation_calls": 154,
+  "cloud_api_cost_rub": 0,
+  "policy": "Assembly A/B: exactly the same raw F model outputs; parse JSON without repair, apply NEW explicitly defined I contract. Original F outcomes remain unchanged. I uses the identical F requests and H host metadata policy. Quality is development retest; new end-to-end inference is checked separately by real HTTP smoke."
+}

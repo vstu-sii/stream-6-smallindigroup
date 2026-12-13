@@ -1,0 +1,46 @@
+{
+  "source_sha256": {
+    "experiments/lab4/run_context_ablation.py": "cfa90117339e40d6e3a32dc91ed572363f1255f1b712525808a0f469716df0ee",
+    "ml/models/pipeline_v4.py": "553416f5323e8d3d60065c0c0fbeb1ed2d45dbbcfaa6dc51fb6bc51792324d90",
+    "ml/models/pipeline_v4f.py": "b84324c63e4e729a32ebc6ee2354058d91ca9fa5b7f8d8e9cdc2a3f228bbd8fa",
+    "ml/models/pipeline_v4h.py": "f006f032d1743f8c6d4d916d6c84b09982c2b3ac4e6c3f4ecbc2c82ec27619f2",
+    "ml/models/pipeline_v4i.py": "33a766dfaabce7ff161848cae96f1ca49e3a846e3cc1ba7c8db7aa546e5fd8d5",
+    "ml/tools/source.py": "1f77214627458302aec4e9d07ee4fec51774e5ee7cf68a6338fa7bba45f2ee67",
+    "ml/tools/evidence.py": "a4473853e1e04bd57dda95361aabce28bf73e0e365d34d7c9d61bbe5fefede18",
+    "ml/tools/client.py": "a32ba0f15b2fbb24d992d49933a8fae943ca4160c8ac160365f40209384e2e93",
+    "docs/quality/golden-dataset/golden-v2.0.jsonl": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+    "experiments/lab4/safety-diagnostic.jsonl": "5f92b2476a1f0578ab61f9b77f6f10223605aeff9357c8b13d074895c2afb249",
+    "ml/prompts_v2/a-baseline.txt": "a5e7f3d1583d3bc2d120c8e6f68c02ffae646c2ab40d0e52c3fb436a936ff1fc",
+    "ml/prompts_v2/b-safety.txt": "852e83f743238ef82bcc6a06da5aabe2f2a5e8954573907e13faeaa5196dce81",
+    "ml/prompts_v2/c-compact.txt": "a0cd28b3b18fda14d66611733ba8ecfad50311769995d5fbaa404bc8c3018bbe",
+    "ml/prompts_v2/d-ordinary.txt": "cb823ad7a89019c0943b2913b445c9ffe6c30338e4759902644122381e3a1eb4",
+    "ml/prompts_v2/d-safety-triage.txt": "e66deb38ac24f03ee0296a0340669704980b2b42ed04ef1ee0d814944112c4e3",
+    "ml/prompts_v2/e-ordinary.txt": "13106b50385b522c6607ecd55b0306c14575af591181f389196b03355d339eae",
+    "ml/prompts_v2/e-safety-triage.txt": "aeae0f0f7e81132f4182f782db8829155edcbca13b90fd10715a5960945cf171",
+    "ml/prompts_v2/f-ordinary.txt": "cbe8a140187f8ee79001f66bafbf3dee91e9db2e2a81f4b3fbe72ff78cd7fc7c",
+    "ml/prompts_v2/f-safety-triage.txt": "aeae0f0f7e81132f4182f782db8829155edcbca13b90fd10715a5960945cf171",
+    "ml/prompts_v2/h-ordinary.txt": "4c446c8c3237490f047bf231f08c76c451c1556e8a1d9c3081fc47a58efbda21",
+    "ml/prompts_v2/h-safety-triage.txt": "aeae0f0f7e81132f4182f782db8829155edcbca13b90fd10715a5960945cf171"
+  },
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "weights_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+  "candidate_version": "lab4-validated-policy@c15da1dd1017411a",
+  "temperature": 0,
+  "seed": 0,
+  "thinking": false,
+  "arms": [
+    "g"
+  ],
+  "split": "tune",
+  "cloud_api_cost_rub": 0,
+  "network_during_inference": false,
+  "environment": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0",
+    "jsonschema": "4.26.0",
+    "opentelemetry-sdk": "1.38.0"
+  },
+  "policy": "Exploratory tune-only context ablation: omit platform/review_id/product_id/rating from ordinary input. Compare against recorded I assembly-tune control; do not adopt without full evaluation. Paired rotating order. A is original full-task literal quote; F is fixed-action contrastive two-pass safety + ordinary source-ID extraction. Pipeline comparison, not prompt-only causal test. Reused test is a development benchmark; diagnostic is agent-authored and requires human review. No JSON repair."
+}

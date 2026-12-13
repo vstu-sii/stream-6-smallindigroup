@@ -123,6 +123,14 @@ class Store:
 class Service:
     def __init__(self):
         self.token = os.getenv("AI_WORKER_TOKEN", "")
+        self.model_module = os.getenv("AI_MODEL_MODULE", "ml.models.baseline")
+        if self.model_module not in {"ml.models.baseline", "ml.models.candidate_v4"}:
+            raise ValueError("AI_MODEL_MODULE must be an allowlisted model runtime")
+        self.prompt_version = PROMPT_VERSION
+        if self.model_module == "ml.models.candidate_v4":
+            from ml.models.pipeline_v4i import PROMPT_VERSION as candidate_version
+
+            self.prompt_version = candidate_version
         self.mode = os.getenv("AI_MODE", "local")
         self.timeout = float(os.getenv("AI_ATTEMPT_TIMEOUT_SECONDS", "90"))
         if not 1 <= self.timeout <= 170:
@@ -230,7 +238,7 @@ class Service:
         command = [
             os.getenv("AI_MODEL_PYTHON", sys.executable),
             "-m",
-            "ml.models.baseline",
+            self.model_module,
         ]
         job = {
             "reviews": body["reviews"],
@@ -240,6 +248,7 @@ class Service:
             "trace_file": str(self.trace),
             "capture_content": os.getenv("TRACE_CAPTURE_CONTENT", "0") == "1",
             "max_input_tokens": 8192,
+            "cache_namespace": hashlib.sha256(self.token.encode()).hexdigest(),
         }
         process = None
         try:
@@ -386,7 +395,7 @@ def health():
             "status": "ok" if ready else "unavailable",
             "mode": svc.mode,
             "model_version": MODEL_VERSION,
-            "prompt_version": PROMPT_VERSION,
+            "prompt_version": svc.prompt_version,
         },
         status_code=200 if ready else 503,
     )

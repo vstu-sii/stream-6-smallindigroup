@@ -183,3 +183,29 @@ SQLite хранит успешные и терминальные результ�
 [start/status/stop](../experiments/lab3/share.py). Создание этих файлов не
 означает, что туннель уже открыт или Render уже развёрнут; фактическое внешнее
 подключение проверяется отдельным POST через URL Render.
+
+## Lab4: отдельный opt-in кандидат I
+
+Код: `ml/models/candidate_v4.py`, policy: `ml/models/pipeline_v4i.py`.
+В `.env.ai` своего локального экземпляра добавьте
+`AI_MODEL_MODULE=ml.models.candidate_v4` и отдельный `AI_RUNTIME_DIR`.
+Остальные MODEL_DIR/MODEL_PYTHON/WORKER_TOKEN/TRACE переменные прежние.
+По умолчанию запускается старый baseline. Для изолированного экземпляра
+используйте localhost:8005, оставив live Lab3 на прежнем порту.
+
+После установки переменных в окружение команда прежняя:
+
+```sh
+"$AI_MODEL_PYTHON" -m uvicorn backend.model_app:app --host 127.0.0.1 --port 8005 --workers 1
+```
+
+Никакой загрузки/инференса MLX внутри Render Linux: Render остаётся HTTPS relay
+к нативному Mac. Здесь он не переключался. Реальный отдельный HTTP/cache smoke
+автоматизирует `experiments/lab4/runtime_smoke.py`, с временным bearer без
+публикации секрета. Кэш результатов analyzed хранится под AI_RUNTIME_DIR
+в private extraction-v4.sqlite3; токен/SQLite не входят в Git.
+
+Для отката верните `AI_MODEL_MODULE=ml.models.baseline`; используйте новый
+runtime либо новые attempt keys, поскольку старые idempotency ответы
+специально сохраняются. [Lab4](experiments/lab4.md), [цена](ml-cost.md),
+[решения](ml-changes.md).
