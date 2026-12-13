@@ -1,0 +1,24 @@
+# Optional Render Blueprint. This file alone does not create or deploy a service.
+# Use a Free service only, confirm workspace spend limit is zero before deploy.
+services:
+  - type: web
+    name: smallindigroup-ai
+    runtime: docker
+    repo: https://github.com/vstu-sii/stream-6-smallindigroup
+    branch: lab3-model-prototype
+    dockerfilePath: ./Dockerfile.ai
+    dockerContext: .
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: AI_MODE
+        value: proxy
+      - key: AI_ATTEMPT_TIMEOUT_SECONDS
+        value: '90'
+      - key: AI_WORKER_TOKEN
+        sync: false
+      - key: AI_UPSTREAM_URL
+        sync: false
+      - key: AI_UPSTREAM_TOKEN
+        sync: false
