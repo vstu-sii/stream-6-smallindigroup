@@ -2,9 +2,11 @@
 
 from fastapi import FastAPI
 from backend.routers.ai import router
+from backend.routers.relay import router as relay_router
 
 app = FastAPI(title="Reviews Analyzer — baseline model API", version="0.3.0")
 app.include_router(router)
+app.include_router(relay_router)
 
 
 # Expose the authored contract in Swagger instead of a body-less Request signature.

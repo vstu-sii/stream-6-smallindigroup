@@ -13,12 +13,10 @@ services:
     healthCheckPath: /health
     envVars:
       - key: AI_MODE
-        value: proxy
+        value: relay
       - key: AI_ATTEMPT_TIMEOUT_SECONDS
         value: '90'
       - key: AI_WORKER_TOKEN
         sync: false
-      - key: AI_UPSTREAM_URL
-        sync: false
-      - key: AI_UPSTREAM_TOKEN
+      - key: AI_RELAY_AGENT_TOKEN
         sync: false

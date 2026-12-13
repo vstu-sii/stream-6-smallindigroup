@@ -17,5 +17,5 @@ jobs:
       - run: python -m ruff check ml backend/routers backend/model_app.py experiments/lab3
       - run: python -m ruff format --check ml backend/routers backend/model_app.py experiments/lab3
       - run: python experiments/lab2/check_contract.py
-      - run: python -m pytest backend/tests/test_ai.py -v
+      - run: python -m pytest backend/tests/test_ai.py backend/tests/test_relay.py -v
       - run: docker build -f Dockerfile.ai -t reviews-analyzer-ai:ci .

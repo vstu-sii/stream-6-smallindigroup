@@ -1,77 +1,92 @@
-# Бесплатное подключение модельного API к Render
+# Бесплатное подключение модели к Render
 
-Модель генерирует на Mac; Render запускает только лёгкий HTTP proxy:
+Выбран режим **исходящего HTTPS relay**:
 
-`команда → Render Free → HTTPS Cloudflare Quick Tunnel → Mac API → Qwen3-4B`.
+`команда → Render Free API ⇄ агент на Mac → локальный AI API → Qwen3-4B`.
 
-[Render Blueprint](../render-ai.yaml) задаёт только `plan: free` и отключает
-автодеплой. Файл сам не создаёт облачных ресурсов. Существующий командный
-сервис UI/API из Delivery сохраняется; модельный proxy — отдельный сервис.
-До запуска нужно проверить отсутствие платного плана и дополнительных
-расходов в workspace (лимит расходов 0, либо отсутствие платёжного метода).
-Платный API модели не используется.
+Mac сам забирает задания через HTTPS/443. Входящий порт на Mac не открывается,
+Cloudflare и домен не требуются. Первый вариант Cloudflare Quick Tunnel не
+смог установить TLS-соединение на 7844 в текущей сети; проверки TLS/VPN не
+отключались. Поэтому активное подключение использует только Render.
 
-## На Mac
+## Бесплатная конфигурация
 
-Нужны pinned веса и окружение из [инструкции модели](model-service.md),
-официальный `cloudflared` из [Cloudflare](https://developers.cloudflare.com/tunnel/downloads/).
-В текущей рабочей копии CLI скачан в `.runtime/bin/cloudflared` и не коммитится.
+[Render Blueprint](../render-ai.yaml): `plan: free`, Auto-Deploy Off,
+`Dockerfile.ai`, ветка `lab3-model-prototype`, health `/health`. Это отдельный
+AI-сервис; командный UI Delivery не переключается. В workspace проверены
+Hobby, отсутствие карты и начислений, $0 monthly build spend limit,
+750 free instance hours, 5 GB bandwidth, 500 build minutes на месяц.
+Платные API, диски, workers и тарифы не используются.
 
-После согласия на публичный HTTPS-канал через Cloudflare:
+## Render env
+
+| Ключ | Значение |
+|---|---|
+| `AI_MODE` | `relay` |
+| `AI_WORKER_TOKEN` | Случайный секрет для клиентов API |
+| `AI_RELAY_AGENT_TOKEN` | Другой секрет для Mac agent, не раздаётся клиентам |
+| `AI_ATTEMPT_TIMEOUT_SECONDS` | `90` |
+
+Локальный `.runtime/render.env` подготовлен только для приватного импорта в
+Render. Секреты не коммитятся. Native-токен модели остаётся на Mac в
+`.runtime/worker-token`, а агентский — в `.runtime/render-agent-token`.
+Клиентский секрет — `.runtime/render-client-token`.
+
+## Агент на Mac
+
+Нужны pinned веса и окружение из [инструкции модели](model-service.md).
+После создания сервиса Render используйте его проверенный HTTPS URL:
 
 ```sh
 /path/to/mlx/python experiments/lab3/share.py start \
   --python /path/to/mlx/python \
-  --model-dir /path/to/Qwen3-4B-4bit
+  --model-dir /path/to/Qwen3-4B-4bit \
+  --render-url https://<service>.onrender.com
 /path/to/mlx/python experiments/lab3/share.py status
 /path/to/mlx/python experiments/lab3/share.py stop
 ```
 
-Скрипт сохраняет токен в `.runtime/worker-token`, конфигурацию/процессы/URL —
-в `.runtime/sharing*.json`. Файлы секретов имеют режим 0600. start не выводит
-токен, stop завершает запущенные скриптом API и туннель. Не создаёт службы
-автозапуска и не меняет параметры сна. TRACE_CAPTURE_CONTENT=0: содержимое
-новых отзывов не записывается в трассы.
+Скрипт запускает local API и `ml.relay_agent`, сохраняет PID/URL в
+`.runtime/sharing.json`. Не меняет параметры сна и не создаёт login item.
+Mac должен оставаться включённым и не спать. При отключённом агенте API
+возвращает MODEL_UNAVAILABLE, не выдумывает результат.
 
-Cloudflare маршрутизирует запросы и тексты отзывов; доступ к генерации требует
-bearer-секрета. URL не является секретом аутентификации. Дашборд трасс не
-публикуется через туннель (он отдельный loopback-порт).
+`/health` на Render показывает `model_connected`; успешный health до подключения
+агента — только живой relay, не доказательство генерации. Подключение подтверждает
+POST с реальным синтетическим отзывом и ответом с model_version/results.
 
-[Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
-не требует аккаунта/домена, URL временный и меняется при перезапуске.
-Mac должен оставаться включённым и не спать. Это учебный доступ без гарантии
-uptime, не круглосуточное размещение весов в облаке.
+## Вызов командой
 
-## На Render
+`AI_API_URL=https://<service>.onrender.com`, `AI_API_TOKEN=<AI_WORKER_TOKEN Render>`.
+POST `/internal/ai/reviews/analyze` использует прежний контракт, bearer и
+Idempotency-Key. Рабочий async-клиент — [ml/client.py](../ml/client.py).
+Секрет сообщается участникам приватно, не добавляется в URL/логи/публичный PR.
 
-Для сервиса из `Dockerfile.ai`:
+## Доставка, ошибки, перезапуски
 
-| Ключ | Значение |
-|---|---|
-| `AI_MODE` | `proxy` |
-| `AI_UPSTREAM_URL` | URL из share.py status, `https://….trycloudflare.com`, без пути endpoint |
-| `AI_UPSTREAM_TOKEN` | Содержимое локального `.runtime/worker-token`, только как Secret |
-| `AI_WORKER_TOKEN` | Отдельный случайный секрет для клиентов Render proxy |
-| `AI_ATTEMPT_TIMEOUT_SECONDS` | `90` |
+В Render одна ограниченная очередь (одна незавершённая порция), два отдельных
+права: client может отправлять/читать результат, agent — получать задания и
+возвращать валидированный результат. Lease не позволяет старому ответу
+переписать новое задание. Недостоверные цитаты/схема не публикуются как успех.
 
-У клиента команды: `AI_API_URL=https://<service>.onrender.com`,
-`AI_API_TOKEN=<AI_WORKER_TOKEN Render>`. Секреты передаются участникам приватно,
-не добавляются в GitHub, URL запросов, логи и примеры curl с буквальным ключом.
+Исходный Idempotency-Key без изменений доходит до native API. При обрыве связи,
+истечении lease и перезапуске Render он сохраняется. Канонический 24-часовой
+SQLite-кэш находится на Mac; потеря памяти бесплатного Render ведёт к доставке
+прежнего ключа, а не новой генерации. Временный ответ 409/429 не превращается
+в окончательный; максимум одной новой генерации по терминальной ошибке
+контролирует caller `ml/client.py` в общем deadline.
 
-После замены URL туннеля нужно изменить только `AI_UPSTREAM_URL` в Render и
-перезапустить proxy; адрес Render для команды останется прежним. Ключ
-идемпотентности и тело транспортного повтора не меняются.
+Native API действительно останавливает subprocess до 504. Relay возвращает
+409 REQUEST_IN_PROGRESS, если за 25 секунд результат ещё не доставлен:
+не утверждает, что удалённая генерация остановилась. Транспортный повтор
+использует тот же ключ.
 
-Проверка полноценного подключения: запрос без токена →401; реальный тестовый
-отзыв с токеном через Render →200 с model_version, prompt_version и results;
-повтор того же тела/ключа даёт сохранённый результат без новой генерации.
-Один `/health`=200 не является доказательством обращения к модели.
+## Ограничения
 
-## Бесплатные ограничения
-
-У Render Free есть общий лимит часов workspace, сон после простоя, квоты
-bandwidth/build. При наличии платёжного метода возможно начисление за
-превышение некоторых квот; поэтому до deploy нужен явный нулевой spend limit.
-[Официальные ограничения](https://render.com/docs/free). Не включать paid
-instance, платный диск, cron или платного worker. Идемпотентность остаётся
-на Mac, а не в эфемерной файловой системе Render.
+Это учебный бесплатный доступ, не гарантия 24/7 и не прохождение PRD качества.
+Mac/агент могут выключиться; после простоя Render может просыпаться около
+минуты. Пока агент опрашивает очередь, сервис использует free instance hours.
+[Официальные ограничения Render Free](https://render.com/docs/free).
+При исчерпании бесплатных квот и отсутствии карты работа приостанавливается;
+платёжный метод и paid instance не подключались. После добавления карты
+условия оплаты нужно пересмотреть до дальнейшего использования.

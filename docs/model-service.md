@@ -2,6 +2,10 @@
 
 Lab3 · роль «Модель» · 13.12.2026.
 
+Актуальный вариант облачного доступа без входящего туннеля —
+[Render HTTPS relay](render-ai.md). Режимы local/proxy ниже также сохранены
+для прямого и Docker-доступа.
+
 Сервис реализует `POST /internal/ai/reviews/analyze` по [контракту](../api/openapi.yaml).
 Это рабочий экспериментальный baseline Qwen3-4B-4bit, не модель с пройденными
 продуктовыми порогами. [Результаты](experiments/lab3.md).
@@ -57,13 +61,14 @@ curl -sS http://127.0.0.1:8001/internal/ai/reviews/analyze \
 
 | Переменная | Где | Назначение |
 |---|---|---|
-| `AI_MODE` | сервис | `local` на Mac, `proxy` в Docker/Render |
+| `AI_MODE` | сервис | `local` на Mac, `proxy` для прямого upstream или `relay` для исходящего агента Mac |
 | `AI_WORKER_TOKEN` | сервис | Обязательный входной bearer-секрет; без него запросы запрещены |
 | `AI_MODEL_DIR` | local | Каталог pinned весов; SHA256 проверяется перед работой |
 | `AI_MODEL_PYTHON` | local | Изолированный Python с MLX и `ml/requirements.txt` |
 | `AI_RUNTIME_DIR` | сервис | SQLite идемпотентности и локальные traces; по умолчанию `.runtime` |
 | `AI_ATTEMPT_TIMEOUT_SECONDS` | сервис | 90 по умолчанию, 1–170; включает загрузку весов; общий deadline задания задаёт worker |
 | `TRACE_CAPTURE_CONTENT` | local | 0 по умолчанию; 1 сохраняет промпт и сырой ответ для учебных данных |
+| `AI_RELAY_AGENT_TOKEN` | relay | Отдельный секрет Render ↔ Mac agent; локальный native-токен не передаётся в Render |
 | `AI_UPSTREAM_URL` | proxy | Базовый HTTPS URL реального модельного сервиса, без пути endpoint |
 | `AI_UPSTREAM_TOKEN` | proxy | Bearer-секрет этого модельного сервиса |
 | `AI_API_URL` / `AI_API_TOKEN` | Delivery worker | Адрес сервиса и его `AI_WORKER_TOKEN`; использует клиент `ml/client.py`, сам сервер эти имена не читает |

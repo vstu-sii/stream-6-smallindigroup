@@ -136,6 +136,8 @@ class Service:
         self.verified_model = False
 
     def model_ready(self):
+        if self.mode == "relay":
+            return bool(os.getenv("AI_RELAY_AGENT_TOKEN"))
         if self.mode == "proxy":
             return bool(os.getenv("AI_UPSTREAM_URL") and os.getenv("AI_UPSTREAM_TOKEN"))
         model_dir = Path(os.getenv("AI_MODEL_DIR", "/nonexistent"))
@@ -371,9 +373,16 @@ def service():
 @router.get("/health")
 def health():
     svc = service()
-    ready = bool(svc.token) and svc.mode in ("local", "proxy") and svc.model_ready()
+    ready = (
+        bool(svc.token)
+        and svc.mode in ("local", "proxy", "relay")
+        and svc.model_ready()
+    )
+    from backend.routers.relay import connected
+
     return JSONResponse(
         {
+            "model_connected": connected() if svc.mode == "relay" else None,
             "status": "ok" if ready else "unavailable",
             "mode": svc.mode,
             "model_version": MODEL_VERSION,
@@ -421,6 +430,10 @@ async def analyze(request: Request):
             422,
             batch,
         )
+    if svc.mode == "relay":
+        from backend.routers.relay import enqueue
+
+        return await enqueue(body, key)
     if svc.mode == "proxy":
         if not svc.model_ready():
             return error(

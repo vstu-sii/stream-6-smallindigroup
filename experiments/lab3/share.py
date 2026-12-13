@@ -117,21 +117,44 @@ def supervise():
                 stderr=f,
             )
         children.append(api)
-        with log(tunnel_log) as f:
-            tunnel = subprocess.Popen(
-                [
-                    config["cloudflared"],
-                    "tunnel",
-                    "--url",
-                    f"http://127.0.0.1:{config['port']}",
-                    "--protocol",
-                    "http2",
-                    "--no-autoupdate",
-                ],
-                cwd=ROOT,
-                stdout=f,
-                stderr=f,
-            )
+        if config.get("render_url"):
+            with log(tunnel_log) as f:
+                tunnel = subprocess.Popen(
+                    [
+                        config["python"],
+                        "-m",
+                        "ml.relay_agent",
+                        "--render-url",
+                        config["render_url"],
+                        "--local-url",
+                        f"http://127.0.0.1:{config['port']}",
+                        "--token-file",
+                        str(RUNTIME / "render-agent-token"),
+                        "--local-token-file",
+                        str(TOKEN),
+                    ],
+                    cwd=ROOT,
+                    stdout=f,
+                    stderr=f,
+                )
+            state["url"] = config["render_url"]
+            state["transport"] = "render-https"
+        else:
+            with log(tunnel_log) as f:
+                tunnel = subprocess.Popen(
+                    [
+                        config["cloudflared"],
+                        "tunnel",
+                        "--url",
+                        f"http://127.0.0.1:{config['port']}",
+                        "--protocol",
+                        "http2",
+                        "--no-autoupdate",
+                    ],
+                    cwd=ROOT,
+                    stdout=f,
+                    stderr=f,
+                )
         children.append(tunnel)
         state.update(
             api_pid=api.pid,
@@ -172,6 +195,9 @@ def main():
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--cloudflared", type=Path, default=RUNTIME / "bin/cloudflared")
     parser.add_argument("--port", type=int, default=8001)
+    parser.add_argument(
+        "--render-url", help="Use outbound HTTPS polling instead of Cloudflare Tunnel"
+    )
     args = parser.parse_args()
     RUNTIME.mkdir(exist_ok=True, mode=0o700)
     if args.action == "run":
@@ -184,6 +210,10 @@ def main():
         state = read(STATE)
         if alive(state.get("pid")):
             os.kill(state["pid"], signal.SIGTERM)
+            for _ in range(80):
+                if not alive(state["pid"]):
+                    break
+                time.sleep(0.25)
         status()
         return
     if alive(read(STATE).get("pid")):
@@ -191,7 +221,11 @@ def main():
         return
     if not args.python or not args.model_dir:
         parser.error("start requires --python and --model-dir")
-    for path in (args.python, args.cloudflared, args.model_dir / "model.safetensors"):
+    paths = [args.python, args.model_dir / "model.safetensors"]
+    paths.append(
+        RUNTIME / "render-agent-token" if args.render_url else args.cloudflared
+    )
+    for path in paths:
         if not path.is_file():
             parser.error("Missing local runtime file: " + str(path))
     import socket
@@ -207,10 +241,11 @@ def main():
     write(
         CONFIG,
         {
-            "python": str(args.python.resolve()),
+            "python": str(args.python.absolute()),
             "model_dir": str(args.model_dir.resolve()),
             "cloudflared": str(args.cloudflared.resolve()),
             "port": args.port,
+            "render_url": args.render_url,
         },
     )
     with log(RUNTIME / "sharing-supervisor.log") as f:
@@ -227,7 +262,8 @@ def main():
             raise RuntimeError(
                 "Supervisor stopped; inspect .runtime/sharing-supervisor.log"
             )
-        if read(STATE).get("url"):
+        snapshot = read(STATE)
+        if snapshot.get("pid") == child.pid and snapshot.get("url"):
             status()
             return
         time.sleep(0.5)
