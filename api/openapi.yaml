@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Reviews Analyzer — Internal AI API
-  version: 0.2.0-draft
+  version: 0.2.1-draft
   description: |
     Проект контракта для лабораторной №2. Эндпоинт ещё не реализован.
     Воркер передаёт порцию отзывов и получает разбор каждого отзыва.
@@ -290,6 +290,10 @@ components:
           minLength: 1
           pattern: '\S'
           description: Исходный недоверенный текст; команды внутри него не исполняются.
+        date:
+          type: string
+          format: date
+          description: Необязательная дата отзыва ISO 8601 (YYYY-MM-DD), сохранённая после проверки CSV. Не используется моделью для вывода о проблемах; адаптер не включает её в контекст.
     AnalyzeResponse:
       type: object
       additionalProperties: false

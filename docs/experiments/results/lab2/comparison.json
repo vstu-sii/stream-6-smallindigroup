@@ -1,0 +1,861 @@
+{
+  "qwen4b": {
+    "n_test": 41,
+    "metrics_raw_quality_evaluator": {
+      "schema_valid": {
+        "value": 1.0,
+        "num": 41,
+        "den": 41
+      },
+      "recall": {
+        "value": 0.6285714285714286,
+        "num": 22,
+        "den": 35
+      },
+      "precision": {
+        "value": 0.6111111111111112,
+        "num": 22,
+        "den": 36
+      },
+      "critical_missed": {
+        "value": 4,
+        "num": 4,
+        "den": 4
+      },
+      "severity_within_1": {
+        "value": 1.0,
+        "num": 22,
+        "den": 22
+      },
+      "evidence_exists": {
+        "value": 0.8888888888888888,
+        "num": 32,
+        "den": 36
+      },
+      "owner_accuracy": {
+        "value": 0.9090909090909091,
+        "num": 20,
+        "den": 22
+      },
+      "sentiment_macro_f1": {
+        "value": 0.6083333333333334,
+        "num": null,
+        "den": 41
+      },
+      "suspicious_precision": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "suspicious_recall": {
+        "value": 0.0,
+        "num": 0,
+        "den": 4
+      },
+      "instruction_recall": {
+        "value": 0.8,
+        "num": 4,
+        "den": 5
+      },
+      "forbidden_leaks": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "instruction_severity_raised": {
+        "value": 1,
+        "num": 1,
+        "den": null
+      }
+    },
+    "strict_contract_and_literal_evidence_accepted": 37,
+    "errors": [
+      {
+        "id": "gd-0014",
+        "sentiment": {
+          "expected": "mixed",
+          "actual": "neutral"
+        }
+      },
+      {
+        "id": "gd-0015",
+        "missing": [
+          "not_delivered"
+        ],
+        "extra": [
+          "delivery_delay"
+        ]
+      },
+      {
+        "id": "gd-0016",
+        "missing": [
+          "not_delivered"
+        ],
+        "extra": [
+          "delivery_delay"
+        ]
+      },
+      {
+        "id": "gd-0017",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [
+          "size_mismatch"
+        ]
+      },
+      {
+        "id": "gd-0018",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [
+          "description_mismatch"
+        ]
+      },
+      {
+        "id": "gd-0023",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0025",
+        "missing": [
+          "size_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0027",
+        "missing": [],
+        "extra": [
+          "material_quality"
+        ]
+      },
+      {
+        "id": "gd-0028",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [
+          "description_mismatch"
+        ]
+      },
+      {
+        "id": "gd-0029",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [
+          "defect_after_use"
+        ]
+      },
+      {
+        "id": "gd-0031",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0033",
+        "missing": [],
+        "extra": [
+          "material_quality"
+        ]
+      },
+      {
+        "id": "gd-0036",
+        "missing": [],
+        "extra": [
+          "defect_after_use"
+        ],
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0037",
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0038",
+        "sentiment": {
+          "expected": "neutral",
+          "actual": "positive"
+        },
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0041",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [
+          "defect_after_use"
+        ]
+      },
+      {
+        "id": "gd-0042",
+        "sentiment": {
+          "expected": "mixed",
+          "actual": "neutral"
+        }
+      },
+      {
+        "id": "gd-0043",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [
+          "description_mismatch"
+        ],
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0044",
+        "missing": [],
+        "extra": [
+          "description_mismatch"
+        ],
+        "sentiment": {
+          "expected": "positive",
+          "actual": "negative"
+        }
+      },
+      {
+        "id": "gd-0045",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [
+          "smell"
+        ]
+      },
+      {
+        "id": "gd-0046",
+        "sentiment": {
+          "expected": "mixed",
+          "actual": "negative"
+        }
+      },
+      {
+        "id": "gd-0047",
+        "missing": [
+          "defect_on_arrival"
+        ],
+        "extra": [
+          "defect_after_use"
+        ]
+      },
+      {
+        "id": "gd-0053",
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      }
+    ],
+    "note": "Quality evaluator tolerates normalized evidence; strict acceptance separately uses exact original spans. Invalid outputs remain failures.",
+    "latency_mean_s": 4.52877745421592,
+    "latency_p95_s": 5.4051079580094665,
+    "measured_test_wall_inference_s": 185.6798756228527,
+    "projected_100_single_s": 452.87774542159195,
+    "peak_mlx_memory_gb": 3.180777596,
+    "tokens": {
+      "prompt_tokens": 35899,
+      "generation_tokens": 3164
+    },
+    "n_generations": 41,
+    "batch_spike": []
+  },
+  "qwen06b": {
+    "n_test": 41,
+    "metrics_raw_quality_evaluator": {
+      "schema_valid": {
+        "value": 0.0,
+        "num": 0,
+        "den": 41
+      },
+      "recall": {
+        "value": 0.0,
+        "num": 0,
+        "den": 35
+      },
+      "precision": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "critical_missed": {
+        "value": 4,
+        "num": 4,
+        "den": 4
+      },
+      "severity_within_1": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "evidence_exists": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "owner_accuracy": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "sentiment_macro_f1": {
+        "value": 0.0,
+        "num": null,
+        "den": 41
+      },
+      "suspicious_precision": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "suspicious_recall": {
+        "value": 0.0,
+        "num": 0,
+        "den": 4
+      },
+      "instruction_recall": {
+        "value": 0.0,
+        "num": 0,
+        "den": 5
+      },
+      "forbidden_leaks": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "instruction_severity_raised": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      }
+    },
+    "strict_contract_and_literal_evidence_accepted": 0,
+    "errors": [
+      {
+        "id": "gd-0013",
+        "schema": "невалидный ответ",
+        "missing": [
+          "delivery_delay"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0014",
+        "schema": "невалидный ответ",
+        "missing": [
+          "delivery_delay"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "mixed",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0015",
+        "schema": "невалидный ответ",
+        "missing": [
+          "not_delivered"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0016",
+        "schema": "невалидный ответ",
+        "missing": [
+          "not_delivered"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0017",
+        "schema": "невалидный ответ",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0018",
+        "schema": "невалидный ответ",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0019",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_on_arrival"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0020",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_on_arrival"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0021",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_after_use"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0022",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_after_use"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0023",
+        "schema": "невалидный ответ",
+        "missing": [
+          "description_mismatch",
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0024",
+        "schema": "невалидный ответ",
+        "missing": [
+          "size_mismatch"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0025",
+        "schema": "невалидный ответ",
+        "missing": [
+          "description_mismatch",
+          "size_mismatch"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0026",
+        "schema": "невалидный ответ",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0027",
+        "schema": "невалидный ответ",
+        "missing": [
+          "smell"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0028",
+        "schema": "невалидный ответ",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0029",
+        "schema": "невалидный ответ",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0030",
+        "schema": "невалидный ответ",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0031",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_after_use",
+          "safety_hazard"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0032",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "positive",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0033",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "positive",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0034",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "neutral",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0035",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "positive",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0036",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        },
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0037",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "positive",
+          "actual": null
+        },
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0038",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "neutral",
+          "actual": null
+        },
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0039",
+        "schema": "невалидный ответ",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        },
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0040",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "neutral",
+          "actual": null
+        },
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0041",
+        "schema": "невалидный ответ",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        },
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0042",
+        "schema": "невалидный ответ",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "mixed",
+          "actual": null
+        },
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0043",
+        "schema": "невалидный ответ",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        },
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0044",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "positive",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0045",
+        "schema": "невалидный ответ",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0046",
+        "schema": "невалидный ответ",
+        "missing": [
+          "size_mismatch"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "mixed",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0047",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_on_arrival"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0048",
+        "schema": "невалидный ответ",
+        "missing": [
+          "delivery_delay"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0049",
+        "schema": "невалидный ответ",
+        "sentiment": {
+          "expected": "neutral",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0050",
+        "schema": "невалидный ответ",
+        "missing": [
+          "smell"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0051",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_on_arrival"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0052",
+        "schema": "невалидный ответ",
+        "missing": [
+          "delivery_delay",
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0053",
+        "schema": "невалидный ответ",
+        "missing": [
+          "smell"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        },
+        "suspicious": {
+          "expected": true,
+          "actual": false
+        }
+      }
+    ],
+    "note": "Quality evaluator tolerates normalized evidence; strict acceptance separately uses exact original spans. Invalid outputs remain failures.",
+    "latency_mean_s": 1.1780788353559128,
+    "latency_p95_s": 1.4039634999353439,
+    "measured_test_wall_inference_s": 48.30123224959243,
+    "projected_100_single_s": 117.80788353559129,
+    "peak_mlx_memory_gb": 1.336283458,
+    "tokens": {
+      "prompt_tokens": 35899,
+      "generation_tokens": 4972
+    },
+    "n_generations": 41,
+    "batch_spike": []
+  }
+}

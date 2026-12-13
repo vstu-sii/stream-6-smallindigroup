@@ -1,0 +1,21 @@
+{
+  "model": "qwen4b",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "weights_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+  "dataset_sha256": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+  "runner_sha256": "3d1f9992a012a99aa43d3764db6d2df70c1c7297e5be47e1bdb6ce169e0d8905",
+  "prompt_sha256": "47de241a9c8810d9e758cd3f126bf0710e2ad3389bfdf42b2f0b364400412369",
+  "contract_sha256": "d7633e2efef37a6807d6399437792f7723c2b73f6973a84ce6df45b5a98c2d98",
+  "python": "3.12.16 (main, Nov 11 2026, 00:09:12) [Clang 23.1.3 ]",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2",
+  "temperature": 0,
+  "seed": 0,
+  "thinking": false,
+  "max_tokens_single": 800,
+  "max_tokens_batch": 4096,
+  "network_during_inference": false,
+  "cloud_api_cost_rub": 0,
+  "load_seconds": 4.83187779202126,
+  "policy": "Prompt frozen before test inference. Raw errors retained. No JSON repair. Only input supplied to model."
+}

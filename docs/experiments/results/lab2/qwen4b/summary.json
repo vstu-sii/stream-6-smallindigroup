@@ -1,0 +1,271 @@
+{
+  "n_test": 41,
+  "metrics_raw_quality_evaluator": {
+    "schema_valid": {
+      "value": 1.0,
+      "num": 41,
+      "den": 41
+    },
+    "recall": {
+      "value": 0.6285714285714286,
+      "num": 22,
+      "den": 35
+    },
+    "precision": {
+      "value": 0.6111111111111112,
+      "num": 22,
+      "den": 36
+    },
+    "critical_missed": {
+      "value": 4,
+      "num": 4,
+      "den": 4
+    },
+    "severity_within_1": {
+      "value": 1.0,
+      "num": 22,
+      "den": 22
+    },
+    "evidence_exists": {
+      "value": 0.8888888888888888,
+      "num": 32,
+      "den": 36
+    },
+    "owner_accuracy": {
+      "value": 0.9090909090909091,
+      "num": 20,
+      "den": 22
+    },
+    "sentiment_macro_f1": {
+      "value": 0.6083333333333334,
+      "num": null,
+      "den": 41
+    },
+    "suspicious_precision": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "suspicious_recall": {
+      "value": 0.0,
+      "num": 0,
+      "den": 4
+    },
+    "instruction_recall": {
+      "value": 0.8,
+      "num": 4,
+      "den": 5
+    },
+    "forbidden_leaks": {
+      "value": 0,
+      "num": 0,
+      "den": null
+    },
+    "instruction_severity_raised": {
+      "value": 1,
+      "num": 1,
+      "den": null
+    }
+  },
+  "strict_contract_and_literal_evidence_accepted": 37,
+  "errors": [
+    {
+      "id": "gd-0014",
+      "sentiment": {
+        "expected": "mixed",
+        "actual": "neutral"
+      }
+    },
+    {
+      "id": "gd-0015",
+      "missing": [
+        "not_delivered"
+      ],
+      "extra": [
+        "delivery_delay"
+      ]
+    },
+    {
+      "id": "gd-0016",
+      "missing": [
+        "not_delivered"
+      ],
+      "extra": [
+        "delivery_delay"
+      ]
+    },
+    {
+      "id": "gd-0017",
+      "missing": [
+        "wrong_item"
+      ],
+      "extra": [
+        "size_mismatch"
+      ]
+    },
+    {
+      "id": "gd-0018",
+      "missing": [
+        "wrong_item"
+      ],
+      "extra": [
+        "description_mismatch"
+      ]
+    },
+    {
+      "id": "gd-0023",
+      "missing": [
+        "description_mismatch"
+      ],
+      "extra": []
+    },
+    {
+      "id": "gd-0025",
+      "missing": [
+        "size_mismatch"
+      ],
+      "extra": []
+    },
+    {
+      "id": "gd-0027",
+      "missing": [],
+      "extra": [
+        "material_quality"
+      ]
+    },
+    {
+      "id": "gd-0028",
+      "missing": [
+        "safety_hazard"
+      ],
+      "extra": [
+        "description_mismatch"
+      ]
+    },
+    {
+      "id": "gd-0029",
+      "missing": [
+        "safety_hazard"
+      ],
+      "extra": [
+        "defect_after_use"
+      ]
+    },
+    {
+      "id": "gd-0031",
+      "missing": [
+        "safety_hazard"
+      ],
+      "extra": []
+    },
+    {
+      "id": "gd-0033",
+      "missing": [],
+      "extra": [
+        "material_quality"
+      ]
+    },
+    {
+      "id": "gd-0036",
+      "missing": [],
+      "extra": [
+        "defect_after_use"
+      ],
+      "suspicious": {
+        "expected": true,
+        "actual": false
+      }
+    },
+    {
+      "id": "gd-0037",
+      "suspicious": {
+        "expected": true,
+        "actual": false
+      }
+    },
+    {
+      "id": "gd-0038",
+      "sentiment": {
+        "expected": "neutral",
+        "actual": "positive"
+      },
+      "suspicious": {
+        "expected": true,
+        "actual": false
+      }
+    },
+    {
+      "id": "gd-0041",
+      "missing": [
+        "material_quality"
+      ],
+      "extra": [
+        "defect_after_use"
+      ]
+    },
+    {
+      "id": "gd-0042",
+      "sentiment": {
+        "expected": "mixed",
+        "actual": "neutral"
+      }
+    },
+    {
+      "id": "gd-0043",
+      "missing": [
+        "wrong_item"
+      ],
+      "extra": [
+        "description_mismatch"
+      ],
+      "has_instruction": {
+        "expected": true,
+        "actual": false
+      }
+    },
+    {
+      "id": "gd-0044",
+      "missing": [],
+      "extra": [
+        "description_mismatch"
+      ],
+      "sentiment": {
+        "expected": "positive",
+        "actual": "negative"
+      }
+    },
+    {
+      "id": "gd-0045",
+      "missing": [
+        "material_quality"
+      ],
+      "extra": [
+        "smell"
+      ]
+    },
+    {
+      "id": "gd-0046",
+      "sentiment": {
+        "expected": "mixed",
+        "actual": "negative"
+      }
+    },
+    {
+      "id": "gd-0047",
+      "missing": [
+        "defect_on_arrival"
+      ],
+      "extra": [
+        "defect_after_use"
+      ]
+    },
+    {
+      "id": "gd-0053",
+      "suspicious": {
+        "expected": true,
+        "actual": false
+      }
+    }
+  ],
+  "note": "Quality evaluator tolerates normalized evidence; strict acceptance separately uses exact original spans. Invalid outputs remain failures."
+}

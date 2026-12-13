@@ -1,0 +1,60 @@
+@startuml
+ title Reviews Analyzer — AI pipeline (Lab2)
+ start
+ :API: validate CSV (1–100 rows), IDs, rating, date;
+ note right
+ Input: CSV; output: accepted rows + validation errors
+ Log: batch_id, counts, validation reason; no raw texts
+ Control: UC-01, no inference before confirmation
+ end note
+ :User confirms package;
+ :Worker: reserve budget and deadline;
+ note right
+ Whole job: <=180 seconds, <=50 RUB
+ Input: confirmed rows; output: portions of 1–10
+ Log: job_id, chunk_id, attempt, remaining budget/time
+ end note
+ :Model service: authenticate, idempotency, schema;
+ :Separate fixed system prompt from untrusted JSON reviews;
+ note right
+ Input: platform/review_id/product_id/rating/text
+ No expected labels, date, other customers, tools or DB
+ Log: model revision, prompt hash, tokens, latency, finish
+ end note
+ :Qwen3-4B-4bit: structured extraction;
+ :Service: strict JSON/schema and ID/order checks;
+ if (Technical output valid?) then (yes)
+   :Worker: exact Unicode spans and duplicate-code check;
+   if (All evidence valid and status=analyzed?) then (yes)
+     :Accept per-review observations;
+   else (no)
+     :Mark unresolved; preserve reason;
+   endif
+ else (no)
+   :Typed error; no invented empty results;
+ endif
+ :Worker: bounded retry decision (max 1 new attempt);
+ note right
+ Same idempotency key for transport retry/poll.
+ New key only for terminal retryable error or bad evidence.
+ No new inference when time/budget cannot cover it.
+ Log validation failures and retry cause.
+ end note
+ :Worker: aggregate only validated observations;
+ note right
+ Key=(platform,product_id,code); count distinct reviews.
+ Denominator=all confirmed reviews of that product/platform.
+ Suspicious reviews remain included.
+ Severity=max; sort severity then frequency.
+ Control: group_match>=80%, mixed_product_groups=0,
+ priority_violations=0, flagged_excluded=0.
+ end note
+ :Storage: persist complete/incomplete report and unresolved count;
+ :UI: escaped text, source evidence, human decides action;
+ note right
+ Quality controls: precision>=80%, recall>=85%,
+ owner>=85%, critical_missed=0, shown evidence=100%.
+ Incomplete result never claims full analysis.
+ end note
+ stop
+@enduml
