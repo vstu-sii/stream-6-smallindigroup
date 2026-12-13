@@ -95,3 +95,12 @@ Delivery. Localhost/host.docker.internal в облаке Mac не обознач
 контрактный endpoint и воспроизводимый notebook. Общая сдача Lab3 команды
 требует сквозного UI/API/model/storage и production-доступа от Delivery;
 эти пункты не отмечены выполненными от его имени.
+
+
+## Обновление подключения Render, 13.12.2026
+
+После первоначального HTTP-eval подключён живой бесплатный Render relay:
+https://smallindigroup-model-api.onrender.com/docs. Mac использует исходящий HTTPS-agent;
+Cloudflare в действующей схеме не используется. Внешний POST и replay проверены;
+[артефакт проверки](results/lab3/render-smoke.json), [запуск и переменные](../render-ai.md).
+Качество модели и исторические метрики выше не изменены этой интеграцией.

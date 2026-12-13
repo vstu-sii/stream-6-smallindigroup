@@ -2,7 +2,7 @@
 # Use a Free service only, confirm workspace spend limit is zero before deploy.
 services:
   - type: web
-    name: smallindigroup-ai
+    name: smallindigroup-model-api
     runtime: docker
     repo: https://github.com/vstu-sii/stream-6-smallindigroup
     branch: lab3-model-prototype

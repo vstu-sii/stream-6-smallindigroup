@@ -1,5 +1,11 @@
 # Бесплатное подключение модели к Render
 
+**Подключено 13.12.2026:** [API](https://smallindigroup-model-api.onrender.com), [Swagger](https://smallindigroup-model-api.onrender.com/docs), [Render dashboard](https://dashboard.render.com/web/srv-dcfg67lg1s2s73ag64fg).
+Deploy dep-dcfg67tg1s2s73ag65h0: Live, исходный код cbfa618.
+[Доказательство реального внешнего POST](experiments/results/lab3/render-smoke.json): без токена 401, с токеном 200, идемпотентный повтор идентичен; также проверена порция с жалобой и без жалоб.
+Клиентский env для приватной передачи команде — `.runtime/team-client.env`. Токены не публикуются.
+
+
 Выбран режим **исходящего HTTPS relay**:
 
 `команда → Render Free API ⇄ агент на Mac → локальный AI API → Qwen3-4B`.
@@ -41,7 +47,7 @@ Render. Секреты не коммитятся. Native-токен модели
 /path/to/mlx/python experiments/lab3/share.py start \
   --python /path/to/mlx/python \
   --model-dir /path/to/Qwen3-4B-4bit \
-  --render-url https://<service>.onrender.com
+  --render-url https://smallindigroup-model-api.onrender.com
 /path/to/mlx/python experiments/lab3/share.py status
 /path/to/mlx/python experiments/lab3/share.py stop
 ```
@@ -90,3 +96,22 @@ Mac/агент могут выключиться; после простоя Rend
 При исчерпании бесплатных квот и отсутствии карты работа приостанавливается;
 платёжный метод и paid instance не подключались. После добавления карты
 условия оплаты нужно пересмотреть до дальнейшего использования.
+
+
+## Действующий адрес и вызов
+
+Для команды: `AI_API_URL=https://smallindigroup-model-api.onrender.com`, `AI_API_TOKEN` из приватного `.runtime/team-client.env`.
+В текущей рабочей копии агент оставлен работающим. После перезагрузки Mac выполните start с `--render-url https://smallindigroup-model-api.onrender.com`. Макбук должен оставаться включённым и не спать.
+
+```sh
+set -a
+source .runtime/team-client.env
+set +a
+curl -sS "$AI_API_URL/internal/ai/reviews/analyze" \
+  -H "Authorization: Bearer $AI_API_TOKEN" \
+  -H 'Idempotency-Key: demo-review:attempt-1' \
+  -H 'Content-Type: application/json' \
+  --data-binary @experiments/lab3/request.json
+```
+
+Передавайте клиентский env участникам приватно. Файл не входит в Git и не должен попадать в PR.

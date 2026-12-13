@@ -1,38 +1,33 @@
 # Lab3: AI Engineer — Prototype Deliverables
 
-Рабочий внутренний AI endpoint принимает порцию отзывов, вызывает локальный
-Qwen3-4B-4bit, валидирует JSON и точные цитаты, возвращает структурированный
-результат или типизированную атомарную ошибку. Повтор с прежним ключом берёт
-сохранённый результат; конфликт тела и параллельная генерация запрещены.
+Рабочий baseline Qwen3-4B-4bit доступен команде через защищённый POST /internal/ai/reviews/analyze.
 
-Зависит от PR #12 (Lab2); до его merge базовая ветка — lab2-model-design.
+**Живой API:** https://smallindigroup-model-api.onrender.com/docs
+**Интеграция и переменные:** docs/render-ai.md и docs/model-service.md.
+
+Ветка зависит от PR #12 (Lab2); база PR пока lab2-model-design.
 
 ## Реализация
 
-- ml/models/baseline.py: pinned MLX baseline в отменяемом subprocess.
-- backend/routers/ai.py и backend/model_app.py: async API, SQLite idempotency ≥24 ч, auth, limits, atomic errors.
-- ml/tracing/: OpenTelemetry SDK, локальный JSONL exporter, loopback dashboard.
-- ml/client.py: transport retry тем же ключом, максимум одна новая генерация с новым ключом.
-- Dockerfile.ai/compose.ai.yml: Linux HTTP proxy, модель остаётся на Mac.
-- docs/model-service.md: команда запуска, env, Docker и путь вызова с Render.
+- ml/models/baseline.py: pinned MLX в отменяемом subprocess, структурированный выход и проверка цитат.
+- backend/routers/ai.py: async API, bearer, SQLite idempotency на Mac ≥24 ч, ограничения и атомарные ошибки.
+- ml/tracing/: OpenTelemetry SDK, локальные JSONL spans и dashboard.
+- ml/client.py: повтор доставки тем же ключом, максимум одна новая генерация.
+- backend/routers/relay.py + ml/relay_agent.py: бесплатный Render relay, Mac сам забирает задания через HTTPS/443. Нет входящего туннеля и платной облачной модели.
+- Dockerfile.ai, render-ai.yaml: отдельный Free web service; командный сайт Delivery не переключён.
 
-## Проверки и факты
+## Проверки
 
-- Реальный fast HTTP-eval: 23 первых запроса + 23 cached transport replay, ровно 23 LLM SDK spans.
-- 21 HTTP 200 и 2 HTTP 502 из-за неточных цитат. На 15 test: precision 53,8%, recall 43,8%, critical_missed 4/4.
-- 20192 input / 1765 output tokens, mean HTTP 8,63 с, p95 9,46 с; cloud API cost 0 ₽.
-- Docker-образ собран; Linux Docker → host.docker.internal → native Mac MLX вернул 200 с problems=[].
-- API unit/integration tests включают crash-safe cache, timeout kill, capacity, malformed output, proxy uncertainty, SDK exporter и retry bounds.
-- Notebook пересчитывает сохранённые метрики и токены, проверяет связь spans с запросами; без новых LLM-вызовов.
+- 18 тестов model API/relay: auth, конфликт ключей, replay, timeout kill, network uncertainty, lease и восстановление после потери cloud-cache.
+- Реальные HTTP-evals: 23 первых запроса и 23 cached replay; 23 LLM SDK spans, 20192 input / 1765 output tokens, cloud API cost 0 ₽.
+- Реальный внешний Render: без токена 401, с токеном 200, replay идентичен. Порция из двух отзывов вернула жалобу и problems=[]; координаты цитаты проверены.
+- Доказательство: docs/experiments/results/lab3/render-smoke.json. Код Live deploy: cbfa618, deploy dep-dcfg67tg1s2s73ag65h0.
+- Docker собран; notebook выполнен и пересчитывает сохранённые результаты без новых LLM-вызовов.
 
-## Материальные ограничения
+## Бесплатность и доступность
 
-Quality gates PRD не пройдены, CI rules-пороги не ослаблялись и не выданы за
-успешный LLM eval. Контрольный runtime100 не измерен. Cold model process per
-portion пока медленный. Одна реплика/uvicorn worker, для масштабирования нужен
-общий idempotency store.
+Render Hobby/Free, карты нет, build spend limit $0, Auto-Deploy Off. Не подключены paid instance, диск, worker или платный API. Mac-агент оставлен работающим. Он требует включённого Mac без сна; команды start/status/stop в docs/render-ai.md. Клиентский env в .runtime/team-client.env передаётся только приватно, в Git не включён.
 
-Живой Render → Mac требует публичного HTTPS ingress и приватных env-настроек
-Delivery. В этой ветке проверен код proxy, а не изменён действующий Render;
-публичный туннель автоматически не открыт. Сквозной UI/storage и командная
-сдача Lab3 остаются зонами совместной интеграции.
+## Ограничения качества
+
+Baseline пока не прошёл PRD: на fast15 precision 53,8%, recall 43,8%, critical_missed 4/4. Это рабочая исходная точка, не продуктовая приёмка. Пороги Quality не ослаблялись; полный runtime100 не измерен. UI/storage и общая командная сдача требуют интеграции Delivery.

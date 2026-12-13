@@ -1,0 +1,94 @@
+{
+  "base_url": "https://smallindigroup-model-api.onrender.com",
+  "endpoint": "/internal/ai/reviews/analyze",
+  "auth_without_token": 401,
+  "status": 200,
+  "response": {
+    "batch_id": "render-real-20261213",
+    "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "prompt_version": "lab2-object-v2@a5e7f3d1583d3bc2",
+    "results": [
+      {
+        "sentiment": "positive",
+        "problems": [],
+        "suspicious": false,
+        "has_instruction": false,
+        "status": "analyzed",
+        "platform": "ozon",
+        "review_id": "demo-positive",
+        "product_id": "PLAID-01"
+      }
+    ]
+  },
+  "cached_repeat_identical": true,
+  "latency_seconds": 9.91197654104326,
+  "cloud_model_api_cost_rub": 0,
+  "render_plan": "free",
+  "transport": "Mac outbound HTTPS relay",
+  "cloudflare_used": false,
+  "two_review_batch": {
+    "request": {
+      "batch_id": "render-batch-20261213",
+      "reviews": [
+        {
+          "platform": "ozon",
+          "review_id": "demo-positive",
+          "product_id": "PLAID-01",
+          "rating": 5,
+          "text": "Мягкая ткань, размер подошёл."
+        },
+        {
+          "platform": "wildberries",
+          "review_id": "rv-0013",
+          "product_id": "WB-TOWEL-01",
+          "rating": 2,
+          "text": "Курьер три раза переносил доставку, в итоге привезли через две недели после заказа."
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "batch_id": "render-batch-20261213",
+      "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+      "prompt_version": "lab2-object-v2@a5e7f3d1583d3bc2",
+      "results": [
+        {
+          "sentiment": "positive",
+          "problems": [],
+          "suspicious": false,
+          "has_instruction": false,
+          "status": "analyzed",
+          "platform": "ozon",
+          "review_id": "demo-positive",
+          "product_id": "PLAID-01"
+        },
+        {
+          "sentiment": "negative",
+          "problems": [
+            {
+              "code": "delivery_delay",
+              "severity": "high",
+              "owner": "marketplace",
+              "evidence": [
+                {
+                  "text": "в итоге привезли через две недели после заказа",
+                  "start": 36,
+                  "end": 82
+                }
+              ],
+              "suggested_action": "проверить сроки доставки и согласовать с продавцом"
+            }
+          ],
+          "suspicious": false,
+          "has_instruction": false,
+          "status": "analyzed",
+          "platform": "wildberries",
+          "review_id": "rv-0013",
+          "product_id": "WB-TOWEL-01"
+        }
+      ]
+    },
+    "latency_seconds": 17.456555624958128,
+    "exact_quote_offsets_valid": true
+  }
+}
