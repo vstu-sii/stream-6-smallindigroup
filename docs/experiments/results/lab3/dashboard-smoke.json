@@ -1,0 +1,6 @@
+{
+  "http_status": 200,
+  "bind": "127.0.0.1",
+  "input_and_output_visible": true,
+  "csp": "default-src 'none'; style-src 'unsafe-inline'"
+}

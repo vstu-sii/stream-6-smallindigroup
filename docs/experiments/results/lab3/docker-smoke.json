@@ -1,0 +1,24 @@
+{
+  "health_status": 200,
+  "status": 200,
+  "body": {
+    "batch_id": "docker-smoke",
+    "model_version": "qwen3-4b-4bit@4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "prompt_version": "lab2-object-v2@a5e7f3d1583d3bc2",
+    "results": [
+      {
+        "sentiment": "positive",
+        "problems": [],
+        "suspicious": false,
+        "has_instruction": false,
+        "status": "analyzed",
+        "platform": "ozon",
+        "review_id": "demo-positive",
+        "product_id": "PLAID-01"
+      }
+    ]
+  },
+  "latency_seconds": 9.100281958002597,
+  "path": "Linux Docker proxy → host.docker.internal → native Mac MLX subprocess",
+  "render_deployed": false
+}

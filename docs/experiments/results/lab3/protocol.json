@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "ml/models/baseline.py": "8e7528ebf1bdd8cf1ac77c3eac1418dd6531c47de348da74dd5556b8bfbf64b0",
+    "ml/tracing/local.py": "2b05aaedcc73f73f1949d8b24b5c568f95bf4b150804d0c63664a378d6ee5f8b",
+    "experiments/lab3/evaluate.py": "2596df15c701901af5864275adb9f6dcc303981b7ec6e236d42d34280176b191",
+    "experiments/lab2/prompt.txt": "a5e7f3d1583d3bc2d120c8e6f68c02ffae646c2ab40d0e52c3fb436a936ff1fc",
+    "api/openapi.yaml": "d7633e2efef37a6807d6399437792f7723c2b73f6973a84ce6df45b5a98c2d98"
+  },
+  "real_model_generations": 23,
+  "http_calls": 46,
+  "trace_export": "Only repository absolute paths redacted; prompts/outputs unchanged.",
+  "configuration": {
+    "AI_MODE": "local",
+    "timeout_seconds": 90,
+    "capture_content": true,
+    "temperature": 0,
+    "seed": 0,
+    "thinking": false,
+    "max_output_tokens": 800,
+    "max_input_tokens": 8192,
+    "cloud_api_cost_rub": 0
+  },
+  "note": "Native service; one isolated process per portion. Parent API subsequently received cache/Swagger fixes; generation code unchanged."
+}

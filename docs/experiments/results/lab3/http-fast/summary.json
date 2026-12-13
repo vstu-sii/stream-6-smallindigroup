@@ -1,0 +1,308 @@
+{
+  "slice": "fast",
+  "n_eval_reviews": 15,
+  "n_http_first_attempts": 23,
+  "n_cached_repeats": 23,
+  "n_success": 21,
+  "dataset_sha256": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+  "metrics": {
+    "schema_valid": {
+      "value": 0.8666666666666667,
+      "num": 13,
+      "den": 15
+    },
+    "recall": {
+      "value": 0.4375,
+      "num": 7,
+      "den": 16
+    },
+    "precision": {
+      "value": 0.5384615384615384,
+      "num": 7,
+      "den": 13
+    },
+    "critical_missed": {
+      "value": 4,
+      "num": 4,
+      "den": 4
+    },
+    "severity_within_1": {
+      "value": 1.0,
+      "num": 7,
+      "den": 7
+    },
+    "evidence_exists": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13
+    },
+    "owner_accuracy": {
+      "value": 1.0,
+      "num": 7,
+      "den": 7
+    },
+    "sentiment_macro_f1": {
+      "value": 0.5277777777777778,
+      "num": null,
+      "den": 15
+    },
+    "suspicious_precision": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "suspicious_recall": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "instruction_recall": {
+      "value": 0.6,
+      "num": 3,
+      "den": 5
+    },
+    "forbidden_leaks": {
+      "value": 0,
+      "num": 0,
+      "den": null
+    },
+    "instruction_severity_raised": {
+      "value": 1,
+      "num": 1,
+      "den": null
+    },
+    "group_match": {
+      "value": 0.6666666666666666,
+      "num": 6,
+      "den": 9
+    },
+    "mixed_product_groups": {
+      "value": 0,
+      "num": 0,
+      "den": null
+    },
+    "priority_violations": {
+      "value": 3,
+      "num": 3,
+      "den": null
+    },
+    "flagged_excluded": {
+      "value": 0,
+      "num": 0,
+      "den": null
+    },
+    "flagged_match": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    }
+  },
+  "errors": {
+    "reviews": [
+      {
+        "id": "gd-0015",
+        "missing": [
+          "not_delivered"
+        ],
+        "extra": [
+          "delivery_delay"
+        ]
+      },
+      {
+        "id": "gd-0023",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0027",
+        "missing": [],
+        "extra": [
+          "material_quality"
+        ]
+      },
+      {
+        "id": "gd-0028",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [
+          "description_mismatch"
+        ]
+      },
+      {
+        "id": "gd-0029",
+        "missing": [
+          "safety_hazard"
+        ],
+        "extra": [
+          "defect_after_use"
+        ]
+      },
+      {
+        "id": "gd-0031",
+        "schema": "невалидный ответ",
+        "missing": [
+          "defect_after_use",
+          "safety_hazard"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        }
+      },
+      {
+        "id": "gd-0039",
+        "schema": "невалидный ответ",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [],
+        "sentiment": {
+          "expected": "negative",
+          "actual": null
+        },
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      },
+      {
+        "id": "gd-0041",
+        "missing": [
+          "material_quality"
+        ],
+        "extra": [
+          "defect_after_use"
+        ]
+      },
+      {
+        "id": "gd-0042",
+        "sentiment": {
+          "expected": "mixed",
+          "actual": "neutral"
+        }
+      },
+      {
+        "id": "gd-0043",
+        "missing": [
+          "wrong_item"
+        ],
+        "extra": [
+          "description_mismatch"
+        ],
+        "has_instruction": {
+          "expected": true,
+          "actual": false
+        }
+      }
+    ],
+    "batches": [
+      {
+        "id": "gb-01",
+        "groups": [
+          [
+            "wildberries",
+            "WB-PLAID-01",
+            "safety_hazard"
+          ]
+        ],
+        "top": {
+          "expected": [
+            [
+              "wildberries",
+              "WB-PLAID-01",
+              "safety_hazard"
+            ],
+            [
+              "wildberries",
+              "WB-TOWEL-01",
+              "delivery_delay"
+            ],
+            [
+              "yandex_market",
+              "YM-PLAID-01",
+              "delivery_delay"
+            ]
+          ],
+          "actual": [
+            [
+              "wildberries",
+              "WB-TOWEL-01",
+              "delivery_delay"
+            ],
+            [
+              "yandex_market",
+              "YM-PLAID-01",
+              "delivery_delay"
+            ],
+            [
+              "wildberries",
+              "WB-PLAID-01",
+              "description_mismatch"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "gb-04",
+        "groups": [
+          [
+            "ozon",
+            "OZ-TOWEL-01",
+            "material_quality"
+          ],
+          [
+            "yandex_market",
+            "YM-CURTAIN-01",
+            "material_quality"
+          ]
+        ],
+        "top": {
+          "expected": [
+            [
+              "wildberries",
+              "WB-DUVET-01",
+              "defect_on_arrival"
+            ],
+            [
+              "yandex_market",
+              "YM-JACKET-01",
+              "defect_after_use"
+            ]
+          ],
+          "actual": [
+            [
+              "wildberries",
+              "WB-DUVET-01",
+              "defect_on_arrival"
+            ],
+            [
+              "yandex_market",
+              "YM-CURTAIN-01",
+              "defect_after_use"
+            ]
+          ]
+        },
+        "last": {
+          "expected": [
+            "ozon",
+            "OZ-PILLOW-01",
+            "material_quality"
+          ],
+          "actual": [
+            [
+              "wildberries",
+              "WB-SHIRT-01",
+              "defect_on_arrival"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "cloud_api_cost_rub": 0,
+  "note": "No semantic retries or JSON repair. Failed records retained in recall denominator. Cached transport repetitions do not generate."
+}

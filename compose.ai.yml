@@ -1,0 +1,21 @@
+services:
+  ai:
+    build:
+      context: .
+      dockerfile: Dockerfile.ai
+    image: reviews-analyzer-ai:lab3
+    environment:
+      AI_MODE: proxy
+      AI_WORKER_TOKEN: ${AI_WORKER_TOKEN:?Set AI_WORKER_TOKEN}
+      AI_UPSTREAM_URL: ${AI_UPSTREAM_URL:?Set AI_UPSTREAM_URL}
+      AI_UPSTREAM_TOKEN: ${AI_UPSTREAM_TOKEN:?Set AI_UPSTREAM_TOKEN}
+      AI_ATTEMPT_TIMEOUT_SECONDS: ${AI_ATTEMPT_TIMEOUT_SECONDS:-90}
+      AI_RUNTIME_DIR: /runtime
+    ports: ['127.0.0.1:8003:8000']
+    volumes: [ai_state:/runtime]
+    healthcheck:
+      test: ['CMD', 'python', '-c', "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=5).close()"]
+      interval: 10s
+      retries: 5
+volumes:
+  ai_state:
