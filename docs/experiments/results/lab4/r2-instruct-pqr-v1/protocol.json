@@ -1,0 +1,43 @@
+{
+  "source_sha256": {
+    "experiments/lab4/revision2/pipeline_l.py": "640b7521bccd41d85350061169ece8d83d69e1249cb537e121cf9abf07df50a7",
+    "ml/prompts_v2/r2-l-taxonomy.txt": "619aabaf66dcab15ace026df1725136c7955a008e164b02a039cdd08f6d7ff1f",
+    "docs/quality/golden-dataset/golden-v2.0.jsonl": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+    "ml/models/pipeline_v4.py": "553416f5323e8d3d60065c0c0fbeb1ed2d45dbbcfaa6dc51fb6bc51792324d90",
+    "ml/models/pipeline_v4h.py": "f006f032d1743f8c6d4d916d6c84b09982c2b3ac4e6c3f4ecbc2c82ec27619f2",
+    "ml/models/pipeline_v4f.py": "b84324c63e4e729a32ebc6ee2354058d91ca9fa5b7f8d8e9cdc2a3f228bbd8fa",
+    "ml/tools/source.py": "1f77214627458302aec4e9d07ee4fec51774e5ee7cf68a6338fa7bba45f2ee67",
+    "ml/tools/client.py": "a32ba0f15b2fbb24d992d49933a8fae943ca4160c8ac160365f40209384e2e93",
+    "ml/tools/evidence.py": "a4473853e1e04bd57dda95361aabce28bf73e0e365d34d7c9d61bbe5fefede18",
+    "experiments/lab4/revision2/pipeline_instruct.py": "e95fa4f3d05a958a13a4cf78d3ae007d61a94389095610a0861f4b430e6148bb",
+    "ml/prompts_v2/r2-instruct-compact.txt": "a81d4fa6ffb2439fe8d929f97dc6ea95d09e785ed712f9ede4872eaa24418391",
+    "experiments/lab4/revision2/run_cached.py": "9eeacc26f46556bf179b9c0e2101936f7da21038793df97ea462a4eb93931146",
+    "experiments/lab4/revision2/prefix_cache.py": "b8f1eb107a204d78336b1c62177e3e3be4879c03db1fcc8c6cd629d66d3700fa",
+    "experiments/lab4/safety-diagnostic.jsonl": "5f92b2476a1f0578ab61f9b77f6f10223605aeff9357c8b13d074895c2afb249",
+    "tests/evals/thresholds.json": "89103041d14b09bc88cbdb19d7512e26eccc4c0c628b47106cea0273a29b1ea1",
+    "docs/quality/golden-dataset/batches-v2.0.jsonl": "6939552d7f9220e9e97c217de2723af6bb676ebf20176fe574771dc6286eeeab"
+  },
+  "model": {
+    "id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "weights_sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "license": "Apache-2.0",
+    "weights_bytes": 2263022417
+  },
+  "environment": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0"
+  },
+  "arms": [
+    "p",
+    "q",
+    "r"
+  ],
+  "temperature": 0,
+  "seed": 0,
+  "thinking": false,
+  "max_output_tokens": 800,
+  "cloud_api_cost_rub": 0,
+  "policy": "All 12 team tune and one agent-authored low-severity example used as training. training_replay is not validation. Primary test is the same already-inspected 41 development cases. Diagnostic is agent-authored, not human holdout. P full guide+metadata, Q compact guide+source only, R full guide+source only. Rotating paired order. Private static-prefix caches contain training only, cloned per review. Strict JSON/schema/evidence; no repair."
+}

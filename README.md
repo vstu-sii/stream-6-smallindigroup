@@ -445,3 +445,19 @@ Docker HTTP-прокси проверен с реальным MLX на Mac. Дл
 [Настройки, запуск агента Mac и приватная передача клиентского токена](docs/render-ai.md).
 Проверено реальным внешним запросом; токен в публичном репозитории отсутствует.
 Mac должен оставаться включённым и не спать. Доступность HTTP не заменяет проверку качества baseline.
+
+## AI Engineer: лабораторная № 4
+
+Ветка `lab4-model-infrastructure`, PR №14, основана на `lab3-model-prototype`.
+
+- [Итоговая ревизия S2 и все метрики](docs/experiments/lab4.md), [выполненный notebook](docs/experiments/lab4.ipynb).
+- [Стоимость/контекст/кэш](docs/ml-cost.md), [ADR-004 и цена](docs/adr/004-instruct-model-and-guards.md).
+- [Инструмент и права](ml/tools/), [промпты](ml/prompts_v2/), [воспроизведение](experiments/lab4/revision2/README.md).
+- [Сохранённая первая неудачная ревизия](docs/experiments/lab4-r1.md).
+
+Выбран бесплатный pinned Qwen3-4B-Instruct-2507-4bit + S2 application guards.
+На известном test precision 100%, recall 94,3%, critical missed/false critical 0;
+все 17 исходных targets пройдены, CI проверяет их без изменения порогов.
+925 локальных генераций, cloud API 0 ₽. Реальный cold-prefix AI-stage runtime100
+159,97 s, без extraction reuse. Это не полный end-to-end бюджет и не независимый
+holdout. Live Render остался Lab3, новый module включается отдельно.

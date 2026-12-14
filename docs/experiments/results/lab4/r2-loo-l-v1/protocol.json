@@ -1,0 +1,34 @@
+{
+  "source_sha256": {
+    "experiments/lab4/revision2/pipeline_l.py": "640b7521bccd41d85350061169ece8d83d69e1249cb537e121cf9abf07df50a7",
+    "ml/prompts_v2/r2-l-taxonomy.txt": "619aabaf66dcab15ace026df1725136c7955a008e164b02a039cdd08f6d7ff1f",
+    "docs/quality/golden-dataset/golden-v2.0.jsonl": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+    "ml/models/pipeline_v4.py": "553416f5323e8d3d60065c0c0fbeb1ed2d45dbbcfaa6dc51fb6bc51792324d90",
+    "ml/models/pipeline_v4h.py": "f006f032d1743f8c6d4d916d6c84b09982c2b3ac4e6c3f4ecbc2c82ec27619f2",
+    "ml/models/pipeline_v4f.py": "b84324c63e4e729a32ebc6ee2354058d91ca9fa5b7f8d8e9cdc2a3f228bbd8fa",
+    "ml/tools/source.py": "1f77214627458302aec4e9d07ee4fec51774e5ee7cf68a6338fa7bba45f2ee67",
+    "ml/tools/client.py": "a32ba0f15b2fbb24d992d49933a8fae943ca4160c8ac160365f40209384e2e93",
+    "ml/tools/evidence.py": "a4473853e1e04bd57dda95361aabce28bf73e0e365d34d7c9d61bbe5fefede18",
+    "experiments/lab4/revision2/run_l.py": "ffcb6b4bf64c2a0901167ed2cb65d99a99068933c5cdf6b4b7a3e84976e6f49d"
+  },
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "weights_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+  "environment": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0"
+  },
+  "arms": [
+    "l"
+  ],
+  "split": "loo-tune",
+  "compact_metadata": false,
+  "temperature": 0,
+  "seed": 0,
+  "thinking": false,
+  "max_output_tokens": 800,
+  "cloud_api_cost_rub": 0,
+  "new_model_downloads": false,
+  "policy": "One auxiliary agent-authored low-severity training example plus 12 team tune examples as in-context training. On LOO tune exclude the current record; on development test use all 12 tune examples. Existing test was already inspected, not independent holdout. Model predicts per-problem severity; owner/actions remain host policy. No model-specific IDs/expected test labels in context; no JSON repair."
+}

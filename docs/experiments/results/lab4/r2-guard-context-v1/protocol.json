@@ -1,0 +1,12 @@
+{
+  "source_sha256": {
+    "experiments/lab4/revision2/context_ablation.py": "e52ab8ee9a3c22be440ff9e8faae495c0b5917de3674f72c5ea73e7250054978",
+    "ml/models/advisory_core.py": "bb6e9e026f5c74017694d6f131c7b0d8fa0d79df32b8408f628cfe9ba47132d6",
+    "ml/models/review_guards.py": "7ae03dcd8cf4a7cf00284cdde59e156de6ffd44b88d5f35f35020bc6c964fb0b",
+    "docs/experiments/results/lab4/r2-instruct-pqr-v1/responses.jsonl": "cf35bae22574dea0dc6960c33a881d359d0199dead1efeebc02bfb7cbd03890c"
+  },
+  "new_generation_calls": 0,
+  "reused_real_generation_calls": 154,
+  "cloud_api_cost_rub": 0,
+  "policy": "Identical S2 guards on real P full-metadata and R source-only model outputs. Post-hoc policy iteration, original predictions unchanged. Primary metrics exclude training replay."
+}

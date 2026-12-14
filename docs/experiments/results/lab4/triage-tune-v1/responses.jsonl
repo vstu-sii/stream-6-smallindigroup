@@ -1,0 +1,12 @@
+{"id": "gd-0001", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 651, "output_tokens": 7, "latency_seconds": 2.9472668749513105, "finish_reason": "stop"}
+{"id": "gd-0002", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 628, "output_tokens": 7, "latency_seconds": 2.1608397089876235, "finish_reason": "stop"}
+{"id": "gd-0003", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 632, "output_tokens": 7, "latency_seconds": 2.1518668750068173, "finish_reason": "stop"}
+{"id": "gd-0004", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 643, "output_tokens": 7, "latency_seconds": 2.2692715410375968, "finish_reason": "stop"}
+{"id": "gd-0005", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 627, "output_tokens": 7, "latency_seconds": 2.1679773340001702, "finish_reason": "stop"}
+{"id": "gd-0006", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 615, "output_tokens": 7, "latency_seconds": 2.136388457962312, "finish_reason": "stop"}
+{"id": "gd-0007", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 632, "output_tokens": 7, "latency_seconds": 2.16053637501318, "finish_reason": "stop"}
+{"id": "gd-0008", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 614, "output_tokens": 7, "latency_seconds": 2.1686333750840276, "finish_reason": "stop"}
+{"id": "gd-0009", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 646, "output_tokens": 7, "latency_seconds": 2.256405583000742, "finish_reason": "stop"}
+{"id": "gd-0010", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 646, "output_tokens": 7, "latency_seconds": 2.2308152080513537, "finish_reason": "stop"}
+{"id": "gd-0011", "raw_text": "{\"hazards\":[{\"evidence_ids\":[0]}]}", "parsed": {"hazards": [{"evidence_ids": [0]}]}, "error": null, "prompt_tokens": 654, "output_tokens": 13, "latency_seconds": 2.3820814170176163, "finish_reason": "stop"}
+{"id": "gd-0012", "raw_text": "{\"hazards\":[]}", "parsed": {"hazards": []}, "error": null, "prompt_tokens": 629, "output_tokens": 7, "latency_seconds": 2.1704774160170928, "finish_reason": "stop"}

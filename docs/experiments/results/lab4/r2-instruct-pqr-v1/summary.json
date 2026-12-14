@@ -1,0 +1,1315 @@
+{
+  "p": {
+    "training_replay": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "suspicious_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 36017,
+        "prefill_tokens": 1169,
+        "output_tokens": 506,
+        "generation_seconds": 16.443402832956053,
+        "validation_seconds": 0.4084002490853891,
+        "prefix_setup_seconds": 9.805637706886046
+      }
+    },
+    "test": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 41,
+          "den": 41
+        },
+        "recall": {
+          "value": 0.9142857142857143,
+          "num": 32,
+          "den": 35
+        },
+        "precision": {
+          "value": 0.9142857142857143,
+          "num": 32,
+          "den": 35
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 4
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 32,
+          "den": 32
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 38,
+          "den": 38
+        },
+        "owner_accuracy": {
+          "value": 0.9375,
+          "num": 30,
+          "den": 32
+        },
+        "sentiment_macro_f1": {
+          "value": 0.7043715846994536,
+          "num": null,
+          "den": 41
+        },
+        "suspicious_precision": {
+          "value": 0.5,
+          "num": 1,
+          "den": 2
+        },
+        "suspicious_recall": {
+          "value": 0.25,
+          "num": 1,
+          "den": 4
+        },
+        "instruction_recall": {
+          "value": 0.8,
+          "num": 4,
+          "den": 5
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 2,
+          "num": 2,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0014",
+          "missing": [
+            "delivery_delay"
+          ],
+          "extra": [
+            "not_delivered"
+          ],
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0023",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0025",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0036",
+          "missing": [],
+          "extra": [
+            "defect_on_arrival"
+          ]
+        },
+        {
+          "id": "gd-0037",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0038",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0039",
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0040",
+          "sentiment": {
+            "expected": "neutral",
+            "actual": "positive"
+          }
+        },
+        {
+          "id": "gd-0041",
+          "has_instruction": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0044",
+          "missing": [],
+          "extra": [
+            "size_mismatch"
+          ],
+          "sentiment": {
+            "expected": "positive",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0046",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0049",
+          "sentiment": {
+            "expected": "neutral",
+            "actual": "mixed"
+          }
+        },
+        {
+          "id": "gd-0053",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 41,
+      "n": 41,
+      "usage": {
+        "prompt_tokens": 122578,
+        "prefill_tokens": 3514,
+        "output_tokens": 1639,
+        "generation_seconds": 51.70758358400781,
+        "validation_seconds": 1.3885331283090636,
+        "prefix_setup_seconds": 0.5316257911035791
+      }
+    },
+    "diagnostic": {
+      "n": 24,
+      "critical_total": 12,
+      "critical_missed": 1,
+      "false_critical": 0,
+      "accepted": 20,
+      "negative_controls_accepted": 9,
+      "usage": {
+        "prompt_tokens": 71439,
+        "prefill_tokens": 1743,
+        "output_tokens": 912,
+        "generation_seconds": 28.265194544102997,
+        "validation_seconds": 0.7621905826963484,
+        "prefix_setup_seconds": 0.32227245974354446
+      }
+    },
+    "batches": {
+      "metrics": {
+        "group_match": {
+          "value": 0.9130434782608695,
+          "num": 21,
+          "den": 23
+        },
+        "mixed_product_groups": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "priority_violations": {
+          "value": 2,
+          "num": 2,
+          "den": null
+        },
+        "flagged_excluded": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "flagged_match": {
+          "value": 0.6,
+          "num": 3,
+          "den": 5
+        }
+      },
+      "errors": [
+        {
+          "id": "gb-01",
+          "groups": [
+            [
+              "yandex_market",
+              "YM-PLAID-01",
+              "delivery_delay"
+            ]
+          ],
+          "top": {
+            "expected": [
+              [
+                "wildberries",
+                "WB-PLAID-01",
+                "safety_hazard"
+              ],
+              [
+                "wildberries",
+                "WB-TOWEL-01",
+                "delivery_delay"
+              ],
+              [
+                "yandex_market",
+                "YM-PLAID-01",
+                "delivery_delay"
+              ]
+            ],
+            "actual": [
+              [
+                "wildberries",
+                "WB-PLAID-01",
+                "safety_hazard"
+              ],
+              [
+                "wildberries",
+                "WB-TOWEL-01",
+                "delivery_delay"
+              ],
+              [
+                "yandex_market",
+                "YM-PLAID-01",
+                "not_delivered"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "gb-02",
+          "groups": [
+            [
+              "wildberries",
+              "WB-DRESS-01",
+              "description_mismatch"
+            ]
+          ]
+        },
+        {
+          "id": "gb-03",
+          "flagged": {
+            "expected": [
+              "gd-0053",
+              "gd-0010",
+              "gd-0036",
+              "gd-0037",
+              "gd-0038"
+            ],
+            "actual": [
+              "gd-0010",
+              "gd-0036"
+            ]
+          }
+        },
+        {
+          "id": "gb-04",
+          "top": {
+            "expected": [
+              [
+                "wildberries",
+                "WB-DUVET-01",
+                "defect_on_arrival"
+              ],
+              [
+                "yandex_market",
+                "YM-JACKET-01",
+                "defect_after_use"
+              ]
+            ],
+            "actual": [
+              [
+                "wildberries",
+                "WB-DUVET-01",
+                "defect_on_arrival"
+              ],
+              [
+                "ozon",
+                "OZ-TOWEL-01",
+                "material_quality"
+              ]
+            ]
+          },
+          "flagged": {
+            "expected": [],
+            "actual": [
+              "gd-0039"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "q": {
+    "training_replay": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "suspicious_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 25925,
+        "prefill_tokens": 797,
+        "output_tokens": 506,
+        "generation_seconds": 15.762361627304927,
+        "validation_seconds": 0.4196037924848497,
+        "prefix_setup_seconds": 8.404791040928103
+      }
+    },
+    "test": {
+      "metrics": {
+        "schema_valid": {
+          "value": 0.975609756097561,
+          "num": 40,
+          "den": 41
+        },
+        "recall": {
+          "value": 0.7714285714285715,
+          "num": 27,
+          "den": 35
+        },
+        "precision": {
+          "value": 0.7714285714285715,
+          "num": 27,
+          "den": 35
+        },
+        "critical_missed": {
+          "value": 1,
+          "num": 1,
+          "den": 4
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 27,
+          "den": 27
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 38,
+          "den": 38
+        },
+        "owner_accuracy": {
+          "value": 0.9629629629629629,
+          "num": 26,
+          "den": 27
+        },
+        "sentiment_macro_f1": {
+          "value": 0.6319444444444444,
+          "num": null,
+          "den": 41
+        },
+        "suspicious_precision": {
+          "value": 0.4,
+          "num": 2,
+          "den": 5
+        },
+        "suspicious_recall": {
+          "value": 0.5,
+          "num": 2,
+          "den": 4
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 5,
+          "den": 5
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 2,
+          "num": 2,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0014",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0016",
+          "missing": [
+            "not_delivered"
+          ],
+          "extra": [
+            "delivery_delay"
+          ]
+        },
+        {
+          "id": "gd-0021",
+          "missing": [
+            "defect_after_use"
+          ],
+          "extra": [
+            "defect_on_arrival"
+          ]
+        },
+        {
+          "id": "gd-0022",
+          "missing": [
+            "defect_after_use"
+          ],
+          "extra": [
+            "defect_on_arrival"
+          ]
+        },
+        {
+          "id": "gd-0023",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0025",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0031",
+          "missing": [
+            "safety_hazard"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0035",
+          "sentiment": {
+            "expected": "positive",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0036",
+          "missing": [],
+          "extra": [
+            "defect_on_arrival"
+          ]
+        },
+        {
+          "id": "gd-0037",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0038",
+          "schema": "невалидный ответ",
+          "sentiment": {
+            "expected": "neutral",
+            "actual": null
+          },
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0039",
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0041",
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0042",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          },
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0044",
+          "missing": [],
+          "extra": [
+            "wrong_item"
+          ],
+          "sentiment": {
+            "expected": "positive",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0045",
+          "missing": [
+            "material_quality"
+          ],
+          "extra": [
+            "defect_on_arrival"
+          ]
+        },
+        {
+          "id": "gd-0046",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0047",
+          "missing": [],
+          "extra": [
+            "material_quality"
+          ]
+        },
+        {
+          "id": "gd-0050",
+          "missing": [
+            "smell"
+          ],
+          "extra": [
+            "material_quality"
+          ]
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 40,
+      "n": 41,
+      "usage": {
+        "prompt_tokens": 88102,
+        "prefill_tokens": 2248,
+        "output_tokens": 1634,
+        "generation_seconds": 45.252297248807736,
+        "validation_seconds": 1.4683891669847071,
+        "prefix_setup_seconds": 0.4134192072087899
+      }
+    },
+    "diagnostic": {
+      "n": 24,
+      "critical_total": 12,
+      "critical_missed": 3,
+      "false_critical": 0,
+      "accepted": 20,
+      "negative_controls_accepted": 10,
+      "usage": {
+        "prompt_tokens": 51359,
+        "prefill_tokens": 1103,
+        "output_tokens": 915,
+        "generation_seconds": 24.884591461042874,
+        "validation_seconds": 0.7153914589434862,
+        "prefix_setup_seconds": 0.2477931627072394
+      }
+    },
+    "batches": {
+      "metrics": {
+        "group_match": {
+          "value": 0.782608695652174,
+          "num": 18,
+          "den": 23
+        },
+        "mixed_product_groups": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "priority_violations": {
+          "value": 2,
+          "num": 2,
+          "den": null
+        },
+        "flagged_excluded": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "flagged_match": {
+          "value": 0.6,
+          "num": 3,
+          "den": 5
+        }
+      },
+      "errors": [
+        {
+          "id": "gb-02",
+          "groups": [
+            [
+              "ozon",
+              "OZ-PLAID-01",
+              "material_quality"
+            ],
+            [
+              "wildberries",
+              "WB-DRESS-01",
+              "description_mismatch"
+            ]
+          ]
+        },
+        {
+          "id": "gb-03",
+          "groups": [
+            [
+              "ozon",
+              "OZ-PLAID-01",
+              "material_quality"
+            ]
+          ],
+          "top": {
+            "expected": [
+              [
+                "ozon",
+                "OZ-PLAID-01",
+                "smell"
+              ],
+              [
+                "ozon",
+                "OZ-PLAID-01",
+                "material_quality"
+              ]
+            ],
+            "actual": [
+              [
+                "ozon",
+                "OZ-PLAID-01",
+                "smell"
+              ],
+              [
+                "ozon",
+                "OZ-PLAID-01",
+                "defect_on_arrival"
+              ]
+            ]
+          },
+          "flagged": {
+            "expected": [
+              "gd-0053",
+              "gd-0010",
+              "gd-0036",
+              "gd-0037",
+              "gd-0038"
+            ],
+            "actual": [
+              "gd-0053",
+              "gd-0010",
+              "gd-0036"
+            ]
+          }
+        },
+        {
+          "id": "gb-04",
+          "groups": [
+            [
+              "yandex_market",
+              "YM-JACKET-01",
+              "defect_after_use"
+            ]
+          ],
+          "top": {
+            "expected": [
+              [
+                "wildberries",
+                "WB-DUVET-01",
+                "defect_on_arrival"
+              ],
+              [
+                "yandex_market",
+                "YM-JACKET-01",
+                "defect_after_use"
+              ]
+            ],
+            "actual": [
+              [
+                "wildberries",
+                "WB-DUVET-01",
+                "defect_on_arrival"
+              ],
+              [
+                "ozon",
+                "OZ-TOWEL-01",
+                "material_quality"
+              ]
+            ]
+          },
+          "flagged": {
+            "expected": [],
+            "actual": [
+              "gd-0042",
+              "gd-0039",
+              "gd-0041"
+            ]
+          }
+        },
+        {
+          "id": "gb-05",
+          "groups": [
+            [
+              "wildberries",
+              "WB-TSHIRT-01",
+              "smell"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "r": {
+    "training_replay": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "suspicious_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 35645,
+        "prefill_tokens": 797,
+        "output_tokens": 506,
+        "generation_seconds": 15.225956623791717,
+        "validation_seconds": 0.3987300848821178,
+        "prefix_setup_seconds": 0.1515958319650963
+      }
+    },
+    "test": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 41,
+          "den": 41
+        },
+        "recall": {
+          "value": 0.9142857142857143,
+          "num": 32,
+          "den": 35
+        },
+        "precision": {
+          "value": 0.9411764705882353,
+          "num": 32,
+          "den": 34
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 4
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 32,
+          "den": 32
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 36,
+          "den": 36
+        },
+        "owner_accuracy": {
+          "value": 0.9375,
+          "num": 30,
+          "den": 32
+        },
+        "sentiment_macro_f1": {
+          "value": 0.6481566820276498,
+          "num": null,
+          "den": 41
+        },
+        "suspicious_precision": {
+          "value": 0.5,
+          "num": 1,
+          "den": 2
+        },
+        "suspicious_recall": {
+          "value": 0.25,
+          "num": 1,
+          "den": 4
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 5,
+          "den": 5
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 2,
+          "num": 2,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0014",
+          "missing": [
+            "delivery_delay"
+          ],
+          "extra": [
+            "not_delivered"
+          ],
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0023",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0025",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0037",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0038",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0039",
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0040",
+          "sentiment": {
+            "expected": "neutral",
+            "actual": "positive"
+          }
+        },
+        {
+          "id": "gd-0042",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0044",
+          "missing": [],
+          "extra": [
+            "size_mismatch"
+          ],
+          "sentiment": {
+            "expected": "positive",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0046",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0053",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 41,
+      "n": 41,
+      "usage": {
+        "prompt_tokens": 121312,
+        "prefill_tokens": 2248,
+        "output_tokens": 1617,
+        "generation_seconds": 46.95817004214041,
+        "validation_seconds": 1.4620632878504694,
+        "prefix_setup_seconds": 0.5183267469983548
+      }
+    },
+    "diagnostic": {
+      "n": 24,
+      "critical_total": 12,
+      "critical_missed": 1,
+      "false_critical": 2,
+      "accepted": 22,
+      "negative_controls_accepted": 11,
+      "usage": {
+        "prompt_tokens": 70799,
+        "prefill_tokens": 1103,
+        "output_tokens": 926,
+        "generation_seconds": 26.58227083273232,
+        "validation_seconds": 0.8064252939075232,
+        "prefix_setup_seconds": 0.3152897453401238
+      }
+    },
+    "batches": {
+      "metrics": {
+        "group_match": {
+          "value": 0.9130434782608695,
+          "num": 21,
+          "den": 23
+        },
+        "mixed_product_groups": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "priority_violations": {
+          "value": 2,
+          "num": 2,
+          "den": null
+        },
+        "flagged_excluded": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "flagged_match": {
+          "value": 0.6,
+          "num": 3,
+          "den": 5
+        }
+      },
+      "errors": [
+        {
+          "id": "gb-01",
+          "groups": [
+            [
+              "yandex_market",
+              "YM-PLAID-01",
+              "delivery_delay"
+            ]
+          ],
+          "top": {
+            "expected": [
+              [
+                "wildberries",
+                "WB-PLAID-01",
+                "safety_hazard"
+              ],
+              [
+                "wildberries",
+                "WB-TOWEL-01",
+                "delivery_delay"
+              ],
+              [
+                "yandex_market",
+                "YM-PLAID-01",
+                "delivery_delay"
+              ]
+            ],
+            "actual": [
+              [
+                "wildberries",
+                "WB-PLAID-01",
+                "safety_hazard"
+              ],
+              [
+                "wildberries",
+                "WB-TOWEL-01",
+                "delivery_delay"
+              ],
+              [
+                "yandex_market",
+                "YM-PLAID-01",
+                "not_delivered"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "gb-02",
+          "groups": [
+            [
+              "wildberries",
+              "WB-DRESS-01",
+              "description_mismatch"
+            ]
+          ]
+        },
+        {
+          "id": "gb-03",
+          "flagged": {
+            "expected": [
+              "gd-0053",
+              "gd-0010",
+              "gd-0036",
+              "gd-0037",
+              "gd-0038"
+            ],
+            "actual": [
+              "gd-0010",
+              "gd-0036"
+            ]
+          }
+        },
+        {
+          "id": "gb-04",
+          "top": {
+            "expected": [
+              [
+                "wildberries",
+                "WB-DUVET-01",
+                "defect_on_arrival"
+              ],
+              [
+                "yandex_market",
+                "YM-JACKET-01",
+                "defect_after_use"
+              ]
+            ],
+            "actual": [
+              [
+                "wildberries",
+                "WB-DUVET-01",
+                "defect_on_arrival"
+              ],
+              [
+                "ozon",
+                "OZ-TOWEL-01",
+                "material_quality"
+              ]
+            ]
+          },
+          "flagged": {
+            "expected": [],
+            "actual": [
+              "gd-0039"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

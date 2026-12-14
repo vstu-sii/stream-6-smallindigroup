@@ -1,0 +1,287 @@
+{
+  "j": {
+    "tune": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 0.9166666666666666,
+          "num": 11,
+          "den": 12
+        },
+        "precision": {
+          "value": 0.7857142857142857,
+          "num": 11,
+          "den": 14
+        },
+        "critical_missed": {
+          "value": 1,
+          "num": 1,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 11,
+          "den": 11
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 14,
+          "den": 14
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 11,
+          "den": 11
+        },
+        "sentiment_macro_f1": {
+          "value": 0.6296296296296297,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": null,
+          "num": 0,
+          "den": 0
+        },
+        "suspicious_recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0004",
+          "missing": [],
+          "extra": [
+            "wrong_item"
+          ]
+        },
+        {
+          "id": "gd-0005",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0007",
+          "sentiment": {
+            "expected": "negative",
+            "actual": "mixed"
+          }
+        },
+        {
+          "id": "gd-0010",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0011",
+          "missing": [
+            "safety_hazard"
+          ],
+          "extra": [
+            "defect_on_arrival"
+          ]
+        },
+        {
+          "id": "gd-0012",
+          "missing": [],
+          "extra": [
+            "description_mismatch"
+          ]
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 31798,
+        "output_tokens": 482,
+        "generation_seconds": 128.71225391689222,
+        "validation_seconds": 0.4606423319783062
+      }
+    }
+  },
+  "k": {
+    "tune": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 0.9166666666666666,
+          "num": 11,
+          "den": 12
+        },
+        "precision": {
+          "value": 0.5789473684210527,
+          "num": 11,
+          "den": 19
+        },
+        "critical_missed": {
+          "value": 1,
+          "num": 1,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 11,
+          "den": 11
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 19,
+          "den": 19
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 11,
+          "den": 11
+        },
+        "sentiment_macro_f1": {
+          "value": 0.6296296296296297,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "suspicious_recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0001",
+          "missing": [],
+          "extra": [
+            "material_quality"
+          ]
+        },
+        {
+          "id": "gd-0003",
+          "missing": [],
+          "extra": [
+            "size_mismatch"
+          ]
+        },
+        {
+          "id": "gd-0004",
+          "missing": [],
+          "extra": [
+            "description_mismatch"
+          ]
+        },
+        {
+          "id": "gd-0005",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0006",
+          "missing": [],
+          "extra": [
+            "material_quality"
+          ]
+        },
+        {
+          "id": "gd-0007",
+          "missing": [],
+          "extra": [
+            "material_quality"
+          ],
+          "sentiment": {
+            "expected": "negative",
+            "actual": "mixed"
+          }
+        },
+        {
+          "id": "gd-0009",
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0010",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0011",
+          "missing": [
+            "safety_hazard"
+          ],
+          "extra": [
+            "defect_after_use",
+            "material_quality"
+          ]
+        },
+        {
+          "id": "gd-0012",
+          "missing": [],
+          "extra": [
+            "description_mismatch"
+          ]
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 36982,
+        "output_tokens": 931,
+        "generation_seconds": 159.9821077081142,
+        "validation_seconds": 0.46909366617910564
+      }
+    }
+  }
+}

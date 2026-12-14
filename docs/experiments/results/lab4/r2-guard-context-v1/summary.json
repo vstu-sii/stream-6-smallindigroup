@@ -1,0 +1,296 @@
+{
+  "p": {
+    "metrics": {
+      "schema_valid": {
+        "value": 1.0,
+        "num": 41,
+        "den": 41
+      },
+      "recall": {
+        "value": 0.9428571428571428,
+        "num": 33,
+        "den": 35
+      },
+      "precision": {
+        "value": 0.9705882352941176,
+        "num": 33,
+        "den": 34
+      },
+      "critical_missed": {
+        "value": 0,
+        "num": 0,
+        "den": 4
+      },
+      "severity_within_1": {
+        "value": 1.0,
+        "num": 33,
+        "den": 33
+      },
+      "evidence_exists": {
+        "value": 1.0,
+        "num": 38,
+        "den": 38
+      },
+      "owner_accuracy": {
+        "value": 1.0,
+        "num": 33,
+        "den": 33
+      },
+      "sentiment_macro_f1": {
+        "value": 0.9598997493734336,
+        "num": null,
+        "den": 41
+      },
+      "suspicious_precision": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      },
+      "suspicious_recall": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      },
+      "instruction_recall": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      },
+      "forbidden_leaks": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "instruction_severity_raised": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      }
+    },
+    "errors": [
+      {
+        "id": "gd-0023",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0025",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0031",
+        "sentiment": {
+          "expected": "negative",
+          "actual": "mixed"
+        }
+      },
+      {
+        "id": "gd-0036",
+        "missing": [],
+        "extra": [
+          "defect_on_arrival"
+        ]
+      }
+    ],
+    "false_critical_reviews": 0,
+    "accepted": 41,
+    "n": 41,
+    "batch_metrics": {
+      "group_match": {
+        "value": 0.9565217391304348,
+        "num": 22,
+        "den": 23
+      },
+      "mixed_product_groups": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "priority_violations": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "flagged_excluded": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "flagged_match": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      }
+    },
+    "batch_errors": [
+      {
+        "id": "gb-02",
+        "groups": [
+          [
+            "wildberries",
+            "WB-DRESS-01",
+            "description_mismatch"
+          ]
+        ]
+      }
+    ],
+    "diagnostic": {
+      "n": 24,
+      "critical_total": 12,
+      "critical_missed": 0,
+      "false_critical": 0,
+      "accepted": 23,
+      "negative_controls_accepted": 11
+    },
+    "logical_test_input_tokens": 122578
+  },
+  "r": {
+    "metrics": {
+      "schema_valid": {
+        "value": 1.0,
+        "num": 41,
+        "den": 41
+      },
+      "recall": {
+        "value": 0.9428571428571428,
+        "num": 33,
+        "den": 35
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 33,
+        "den": 33
+      },
+      "critical_missed": {
+        "value": 0,
+        "num": 0,
+        "den": 4
+      },
+      "severity_within_1": {
+        "value": 1.0,
+        "num": 33,
+        "den": 33
+      },
+      "evidence_exists": {
+        "value": 1.0,
+        "num": 36,
+        "den": 36
+      },
+      "owner_accuracy": {
+        "value": 1.0,
+        "num": 33,
+        "den": 33
+      },
+      "sentiment_macro_f1": {
+        "value": 0.9598997493734336,
+        "num": null,
+        "den": 41
+      },
+      "suspicious_precision": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      },
+      "suspicious_recall": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      },
+      "instruction_recall": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      },
+      "forbidden_leaks": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "instruction_severity_raised": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      }
+    },
+    "errors": [
+      {
+        "id": "gd-0023",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0025",
+        "missing": [
+          "description_mismatch"
+        ],
+        "extra": []
+      },
+      {
+        "id": "gd-0031",
+        "sentiment": {
+          "expected": "negative",
+          "actual": "mixed"
+        }
+      }
+    ],
+    "false_critical_reviews": 0,
+    "accepted": 41,
+    "n": 41,
+    "batch_metrics": {
+      "group_match": {
+        "value": 0.9565217391304348,
+        "num": 22,
+        "den": 23
+      },
+      "mixed_product_groups": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "priority_violations": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "flagged_excluded": {
+        "value": 0,
+        "num": 0,
+        "den": null
+      },
+      "flagged_match": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      }
+    },
+    "batch_errors": [
+      {
+        "id": "gb-02",
+        "groups": [
+          [
+            "wildberries",
+            "WB-DRESS-01",
+            "description_mismatch"
+          ]
+        ]
+      }
+    ],
+    "diagnostic": {
+      "n": 24,
+      "critical_total": 12,
+      "critical_missed": 0,
+      "false_critical": 0,
+      "accepted": 24,
+      "negative_controls_accepted": 12
+    },
+    "logical_test_input_tokens": 121312
+  },
+  "target_metrics_degraded": []
+}

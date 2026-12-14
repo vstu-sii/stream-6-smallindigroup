@@ -1,0 +1,140 @@
+{
+  "g": {
+    "tune": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 0.75,
+          "num": 9,
+          "den": 12
+        },
+        "precision": {
+          "value": 0.9,
+          "num": 9,
+          "den": 10
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "sentiment_macro_f1": {
+          "value": 0.38888888888888884,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": null,
+          "num": 0,
+          "den": 0
+        },
+        "suspicious_recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0001",
+          "missing": [
+            "delivery_delay"
+          ],
+          "extra": [],
+          "sentiment": {
+            "expected": "negative",
+            "actual": "neutral"
+          }
+        },
+        {
+          "id": "gd-0003",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0005",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0006",
+          "sentiment": {
+            "expected": "positive",
+            "actual": "neutral"
+          }
+        },
+        {
+          "id": "gd-0009",
+          "has_instruction": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0010",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0012",
+          "missing": [
+            "wrong_item"
+          ],
+          "extra": [
+            "description_mismatch"
+          ]
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 20862,
+        "output_tokens": 590,
+        "generation_seconds": 78.18969162169378,
+        "validation_seconds": 0.5371311240596697
+      },
+      "generation_calls": 24
+    }
+  }
+}

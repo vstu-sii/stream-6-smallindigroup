@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence.verify/v1 output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "valid", "spans"],
+  "properties": {
+    "version": {"const": "evidence.verify/v1"},
+    "valid": {"type": "boolean"},
+    "spans": {
+      "type": "array", "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["text", "start", "end"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+          "start": {"type": "integer", "minimum": -1},
+          "end": {"type": "integer", "minimum": -1}
+        }
+      }
+    }
+  }
+}

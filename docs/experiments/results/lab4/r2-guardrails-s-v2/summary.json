@@ -1,0 +1,230 @@
+{
+  "s": {
+    "training_replay": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "sentiment_macro_f1": {
+          "value": 0.869281045751634,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "suspicious_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0012",
+          "sentiment": {
+            "expected": "negative",
+            "actual": "mixed"
+          }
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 12,
+      "n": 12
+    },
+    "test": {
+      "metrics": {
+        "schema_valid": {
+          "value": 1.0,
+          "num": 41,
+          "den": 41
+        },
+        "recall": {
+          "value": 0.9428571428571428,
+          "num": 33,
+          "den": 35
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 33,
+          "den": 33
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 4
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 33,
+          "den": 33
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 36,
+          "den": 36
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 33,
+          "den": 33
+        },
+        "sentiment_macro_f1": {
+          "value": 0.9598997493734336,
+          "num": null,
+          "den": 41
+        },
+        "suspicious_precision": {
+          "value": 1.0,
+          "num": 4,
+          "den": 4
+        },
+        "suspicious_recall": {
+          "value": 1.0,
+          "num": 4,
+          "den": 4
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 5,
+          "den": 5
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0023",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0025",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0031",
+          "sentiment": {
+            "expected": "negative",
+            "actual": "mixed"
+          }
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 41,
+      "n": 41
+    },
+    "diagnostic": {
+      "n": 24,
+      "critical_total": 12,
+      "critical_missed": 0,
+      "false_critical": 0,
+      "accepted": 24,
+      "negative_controls_accepted": 12
+    },
+    "batches": {
+      "metrics": {
+        "group_match": {
+          "value": 0.9565217391304348,
+          "num": 22,
+          "den": 23
+        },
+        "mixed_product_groups": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "priority_violations": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "flagged_excluded": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "flagged_match": {
+          "value": 1.0,
+          "num": 5,
+          "den": 5
+        }
+      },
+      "errors": [
+        {
+          "id": "gb-02",
+          "groups": [
+            [
+              "wildberries",
+              "WB-DRESS-01",
+              "description_mismatch"
+            ]
+          ]
+        }
+      ]
+    },
+    "failed_gates": []
+  }
+}
