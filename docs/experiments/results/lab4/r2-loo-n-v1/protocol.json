@@ -1,0 +1,38 @@
+{
+  "source_sha256": {
+    "experiments/lab4/revision2/pipeline.py": "5151ef513ffb5db67d21c7252aa3faf28260a0e185d9f9c9c77596b982694fcc",
+    "ml/prompts_v2/r2-taxonomy.txt": "cc92a812c04e3b4ebd9db0d1b39db949b2e3b2353859f5fcbfd3b94818d6de08",
+    "docs/quality/golden-dataset/golden-v2.0.jsonl": "45dccff426cf18a938af3623cf7b0be8bde6aa3e2ba95ee87e7e244a4ddce7b2",
+    "ml/models/pipeline_v4.py": "553416f5323e8d3d60065c0c0fbeb1ed2d45dbbcfaa6dc51fb6bc51792324d90",
+    "ml/models/pipeline_v4h.py": "f006f032d1743f8c6d4d916d6c84b09982c2b3ac4e6c3f4ecbc2c82ec27619f2",
+    "ml/models/pipeline_v4f.py": "b84324c63e4e729a32ebc6ee2354058d91ca9fa5b7f8d8e9cdc2a3f228bbd8fa",
+    "ml/tools/source.py": "1f77214627458302aec4e9d07ee4fec51774e5ee7cf68a6338fa7bba45f2ee67",
+    "ml/tools/client.py": "a32ba0f15b2fbb24d992d49933a8fae943ca4160c8ac160365f40209384e2e93",
+    "ml/tools/evidence.py": "a4473853e1e04bd57dda95361aabce28bf73e0e365d34d7c9d61bbe5fefede18",
+    "experiments/lab4/revision2/pipeline_m.py": "ea9203b0debb0048e99f46d3b3ef21975c9dfc6c51c46f1b08be59cd99d252c8",
+    "experiments/lab4/revision2/aux-training.jsonl": "858e99fd9afe29e65c4df4a03a25f9003f706abbb3c59589efdb4afd0888e154",
+    "ml/prompts_v2/r2-m-full.txt": "42beb9af97f0bc11a65811a8ab6c1f5d4dd1be5a8d8ebca12aaa4f1f5b6d1906",
+    "ml/prompts_v2/r2-n-compact.txt": "bd69334426df977fd5d582a4cf8eb4b7330f3137b4ad3d1fb2deae750480f16b",
+    "experiments/lab4/revision2/run_m.py": "9d384f185295a05f133f8ba9ed15abe48bd1ee0a485ac57fd488c4570810a6eb"
+  },
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "weights_sha256": "e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+  "environment": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0"
+  },
+  "arms": [
+    "n"
+  ],
+  "split": "loo-tune",
+  "compact_metadata": false,
+  "temperature": 0,
+  "seed": 0,
+  "thinking": false,
+  "max_output_tokens": 800,
+  "cloud_api_cost_rub": 0,
+  "new_model_downloads": false,
+  "policy": "12 team tune plus 12 explicitly agent-authored auxiliary training examples. M full instructions and metadata; N compact instructions and source only. On LOO tune exclude the current record; on development test use all 12 tune examples. Existing test was already inspected, not independent holdout. Same bounded host policy, plus evidence-clause minor-remark low severity and explicit needs_review for unclassified non-promotional negative reviews. No model-specific IDs/expected test labels in context; no JSON repair."
+}

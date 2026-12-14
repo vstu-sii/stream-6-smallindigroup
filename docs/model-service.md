@@ -209,3 +209,21 @@ SQLite хранит успешные и терминальные результ�
 runtime либо новые attempt keys, поскольку старые idempotency ответы
 специально сохраняются. [Lab4](experiments/lab4.md), [цена](ml-cost.md),
 [решения](ml-changes.md).
+
+## Lab4 revision 2: рекомендуемый opt-in S2
+
+Старый candidate_v4 описан выше как первая ревизия. Новый:
+AI_MODEL_MODULE=ml.models.candidate_v4r2, AI_MODEL_DIR на
+Qwen3-4B-Instruct-2507-4bit (SHA/ревизия в ml/prompts_v2/r2-selection.json).
+Нужны отдельный runtime и новые attempt keys. Контракт POST прежний.
+Health показывает actual model/prompt версии, hash старых весов не пройдёт.
+
+Prefix-file (~453 MB) — private safetensors со статическим train-контекстом,
+клонируется перед review; текущие reviews туда не записываются. JSON/code/IDs
+проверяются строго, модельная severity в S2 advisory, конечная priority/metadata
+защищена приложением. SQLite и prefix-файлы не публикуются. Удалять cache можно
+только у остановленного собственного экземпляра, не live Lab3.
+
+Cold-prefix AI-stage runtime100: 159,97 s, 100 новых generations, 0 extraction
+hits. Полный CSV-to-report/Render cold start отдельно. Live Render не переключался.
+[Результаты](experiments/lab4.md), [команды](../experiments/lab4/revision2/README.md).

@@ -448,16 +448,16 @@ Mac должен оставаться включённым и не спать. �
 
 ## AI Engineer: лабораторная № 4
 
-Ветка `lab4-model-infrastructure`, основана на `lab3-model-prototype`.
+Ветка `lab4-model-infrastructure`, PR №14, основана на `lab3-model-prototype`.
 
-- [Итерации, A/B и ограничения](docs/experiments/lab4.md), [выполненный notebook](docs/experiments/lab4.ipynb).
-- [Версии промптов](ml/prompts_v2/), [кандидат I и политика сборки](ml/models/pipeline_v4i.py).
-- [Контракт инструментов, права и таймауты](ml/tools/).
-- [Стоимость и кэш](docs/ml-cost.md), [решения](docs/ml-changes.md), [ADR-003](docs/adr/003-model-safety-pipeline.md).
-- [Воспроизведение и сырые доказательства](experiments/lab4/README.md).
+- [Итоговая ревизия S2 и все метрики](docs/experiments/lab4.md), [выполненный notebook](docs/experiments/lab4.ipynb).
+- [Стоимость/контекст/кэш](docs/ml-cost.md), [ADR-004 и цена](docs/adr/004-instruct-model-and-guards.md).
+- [Инструмент и права](ml/tools/), [промпты](ml/prompts_v2/), [воспроизведение](experiments/lab4/revision2/README.md).
+- [Сохранённая первая неудачная ревизия](docs/experiments/lab4-r1.md).
 
-Кандидат исправляет пропуски четырёх известных critical, но ещё не проходит
-продуктовые пороги precision/recall и допускает ложные тревоги. Это повторная
-оценка разработки, не независимый holdout. Живой Render оставлен на baseline
-Lab3; новый вариант включается отдельно через AI_MODEL_MODULE. Облачные API
-для экспериментов не использовались.
+Выбран бесплатный pinned Qwen3-4B-Instruct-2507-4bit + S2 application guards.
+На известном test precision 100%, recall 94,3%, critical missed/false critical 0;
+все 17 исходных targets пройдены, CI проверяет их без изменения порогов.
+925 локальных генераций, cloud API 0 ₽. Реальный cold-prefix AI-stage runtime100
+159,97 s, без extraction reuse. Это не полный end-to-end бюджет и не независимый
+holdout. Live Render остался Lab3, новый module включается отдельно.

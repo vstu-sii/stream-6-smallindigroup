@@ -1,0 +1,7 @@
+{
+  "identical_pairs": 4,
+  "new_generation_calls": 8,
+  "cloud_api_cost_rub": 0,
+  "input_tokens_uncached": 8666,
+  "input_tokens_cached_including_prefix_build": 2384
+}

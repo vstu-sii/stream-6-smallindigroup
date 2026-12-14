@@ -67,3 +67,24 @@ ml.models.baseline и перезапустите свой API с новым runt
 
 Render relay не знает о внутренних проходах; живой сервис/агент Lab3 этим PR
 не переключались. Совместное переключение — отдельный шаг после ревью команды.
+
+## Ревизия 2 — действующее решение S2
+
+Решения выше относятся к первой ревизии I и сохраняются как история. Теперь
+выбран opt-in `ml.models.candidate_v4r2`: новый бесплатный pinned instruct
+checkpoint + R-context + application guards S2. Подробные причины, альтернативы
+и цена — [ADR-004](adr/004-instruct-model-and-guards.md).
+
+До guards LLM-R: precision 94,1%, recall 91,4%; после прозрачной S2 policy:
+100% / 94,3%, все неизменённые targets пройдены на известном development test.
+Правила по тексту не содержат IDs/expected labels. Модельная severity явно
+рекомендательная; public priority/metadata защищены приложением. JSON/code/IDs
+не ремонтируются. Неудачные исходники/прогоны и original R сохранены.
+
+В production только frozen train-context, не Quality test data. KV-cache общего
+префикса приватен и не содержит текущих reviews, extraction cache отдельно.
+Проверены новая генерация после restart, нулевой cache reuse на 100 свежих
+анализах, budget AI-этапа 159,97 s. Это не полный CSV-to-report benchmark.
+
+Понадобилась только бесплатная загрузка 2,263 GB; API 0 ₽. Тест уже изучался;
+независимая human-проверка и общекомандный production rollout остаются отдельно.

@@ -1,0 +1,15 @@
+{
+  "variant": "r",
+  "model": {
+    "id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "weights_sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "license": "Apache-2.0",
+    "weights_bytes": 2263022417
+  },
+  "application_policy": "S2: strict JSON/code/IDs; severity advisory; text-grounded guards",
+  "source_session": "r2-instruct-pqr-v1",
+  "source_arm": "r",
+  "policy_source": "r2-guardrails-s-v2",
+  "independent_holdout": false
+}

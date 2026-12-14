@@ -31,3 +31,16 @@ JSON и root schema не исправляются. Противоречие дв
 
 [Метрики и ограничения](../../docs/experiments/lab4.md) · [план и поправки](../../experiments/lab4/protocol.md).
 Промпты после измерений не изменяются. Live Render остаётся baseline Lab3.
+
+## Действующая ревизия 2
+
+I выше — исторический кандидат первой ревизии. Выбран новый бесплатный
+Qwen3-4B-Instruct-2507-4bit, R (полный r2-l guide, без metadata) + S2 guards.
+Frozen production-context — r2-contexts.json и r2-selection.json: 12 team tune
++ один явно агентский low-severity пример. В test labels runtime не обращается.
+
+J/K/L/N на старом checkpoint сохранены как неудачные варианты. P/Q/R — полное
+реальное сравнение контекстов нового checkpoint; Q ухудшил качество и отклонён.
+R сам достигает 94,1% precision / 91,4% recall. S2 — отдельная прозрачная policy
+iteration на тех же raw, не ремонт исходного R. Guardrails/цена/оставшиеся ошибки
+описаны в итоговом отчёте. Сильное сокращение Q не выдаётся за экономию без потерь.

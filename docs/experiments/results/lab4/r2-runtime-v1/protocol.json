@@ -1,0 +1,35 @@
+{
+  "source_sha256": {
+    "experiments/lab4/revision2/runtime.py": "aae5cd7489cf42c97719c7c0d08e3c25bbdf5acfda74fe653d59eaebc28dfd2c",
+    "backend/routers/ai.py": "f48894fdbd254a24f27772c3dc87559aa7115d4de1fa1f57959bf26ed1abff65",
+    "ml/models/candidate_v4r2.py": "85cec4dfedc565e6306d64389d43beda02f6758fcd68cd2885665a629e0b8005",
+    "ml/models/r2.py": "efa1c23d096b0a18db32d4eaf82b75f19ead10e98843992f64e47dd63cceb995",
+    "ml/models/prefix_state.py": "db0e609d10613108ca689903f888c35ba7da66b442f82bf58a71edca8eb9c617",
+    "ml/models/advisory_core.py": "bb6e9e026f5c74017694d6f131c7b0d8fa0d79df32b8408f628cfe9ba47132d6",
+    "ml/models/review_guards.py": "7ae03dcd8cf4a7cf00284cdde59e156de6ffd44b88d5f35f35020bc6c964fb0b",
+    "ml/models/extraction_cache.py": "3bbf0fbe4fa55f79540a3c8bc6be62e485f2408c26e85c637d3c24b3eb3099a8",
+    "ml/prompts_v2/r2-contexts.json": "b598b7b6d14ba8f23ef57f1b72b7ffb1850461e6dbda880100244468f85d5dd7",
+    "ml/prompts_v2/r2-selection.json": "8008294c3d1bf00e5c842dacdcbe0f2ad2d3fc5b1186bcfce592ed19804f7464"
+  },
+  "configuration": {
+    "variant": "r",
+    "model": {
+      "id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "weights_sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+      "license": "Apache-2.0",
+      "weights_bytes": 2263022417
+    },
+    "application_policy": "S2: strict JSON/code/IDs; severity advisory; text-grounded guards",
+    "source_session": "r2-instruct-pqr-v1",
+    "source_arm": "r",
+    "policy_source": "r2-guardrails-s-v2",
+    "independent_holdout": false
+  },
+  "versions": [
+    "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "lab4-instruct@06c207347d170349"
+  ],
+  "cloud_api_cost_rub": 0,
+  "policy": "Fresh real localhost HTTP, pinned instruct weights. Runtime100 is AI stage only, serial 10x10 synthetic inputs, unique review IDs and batch IDs (zero extraction hits). Static-prefix disk cache deliberately removed before runtime100, so first-batch prefix build is timed. Server/health ready before timer. No CSV/Render/UI/report latency claim."
+}

@@ -124,13 +124,24 @@ class Service:
     def __init__(self):
         self.token = os.getenv("AI_WORKER_TOKEN", "")
         self.model_module = os.getenv("AI_MODEL_MODULE", "ml.models.baseline")
-        if self.model_module not in {"ml.models.baseline", "ml.models.candidate_v4"}:
+        if self.model_module not in {
+            "ml.models.baseline",
+            "ml.models.candidate_v4",
+            "ml.models.candidate_v4r2",
+        }:
             raise ValueError("AI_MODEL_MODULE must be an allowlisted model runtime")
         self.prompt_version = PROMPT_VERSION
+        self.model_version = MODEL_VERSION
+        self.expected_model_sha = None
         if self.model_module == "ml.models.candidate_v4":
             from ml.models.pipeline_v4i import PROMPT_VERSION as candidate_version
 
             self.prompt_version = candidate_version
+        elif self.model_module == "ml.models.candidate_v4r2":
+            from ml.models.r2 import versions, configuration
+
+            self.model_version, self.prompt_version = versions()
+            self.expected_model_sha = configuration()["model"]["weights_sha256"]
         self.mode = os.getenv("AI_MODE", "local")
         self.timeout = float(os.getenv("AI_ATTEMPT_TIMEOUT_SECONDS", "90"))
         if not 1 <= self.timeout <= 170:
@@ -161,7 +172,7 @@ class Service:
             with (model_dir / "model.safetensors").open("rb") as weights:
                 digest = hashlib.file_digest(weights, "sha256").hexdigest()
             self.verified_model = hmac.compare_digest(
-                digest, protocol["weights_sha256"]
+                digest, self.expected_model_sha or protocol["weights_sha256"]
             )
         return self.verified_model
 
@@ -394,7 +405,7 @@ def health():
             "model_connected": connected() if svc.mode == "relay" else None,
             "status": "ok" if ready else "unavailable",
             "mode": svc.mode,
-            "model_version": MODEL_VERSION,
+            "model_version": svc.model_version,
             "prompt_version": svc.prompt_version,
         },
         status_code=200 if ready else 503,

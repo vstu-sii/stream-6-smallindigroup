@@ -1,0 +1,121 @@
+{
+  "l": {
+    "tune": {
+      "metrics": {
+        "schema_valid": {
+          "value": 0.9166666666666666,
+          "num": 11,
+          "den": 12
+        },
+        "recall": {
+          "value": 0.8333333333333334,
+          "num": 10,
+          "den": 12
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 10,
+          "den": 10
+        },
+        "critical_missed": {
+          "value": 0,
+          "num": 0,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 10,
+          "den": 10
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 11,
+          "den": 11
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 10,
+          "den": 10
+        },
+        "sentiment_macro_f1": {
+          "value": 0.6296296296296297,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": null,
+          "num": 0,
+          "den": 0
+        },
+        "suspicious_recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0005",
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0009",
+          "schema": "невалидный ответ",
+          "missing": [
+            "not_delivered"
+          ],
+          "extra": [],
+          "sentiment": {
+            "expected": "negative",
+            "actual": null
+          },
+          "has_instruction": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0010",
+          "suspicious": {
+            "expected": true,
+            "actual": false
+          }
+        },
+        {
+          "id": "gd-0011",
+          "missing": [
+            "smell"
+          ],
+          "extra": []
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 11,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 34666,
+        "output_tokens": 500,
+        "generation_seconds": 139.09369591600262,
+        "validation_seconds": 0.4692225831095129
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "n": {
+    "tune": {
+      "metrics": {
+        "schema_valid": {
+          "value": 0.9166666666666666,
+          "num": 11,
+          "den": 12
+        },
+        "recall": {
+          "value": 0.6666666666666666,
+          "num": 8,
+          "den": 12
+        },
+        "precision": {
+          "value": 0.6153846153846154,
+          "num": 8,
+          "den": 13
+        },
+        "critical_missed": {
+          "value": 1,
+          "num": 1,
+          "den": 1
+        },
+        "severity_within_1": {
+          "value": 1.0,
+          "num": 8,
+          "den": 8
+        },
+        "evidence_exists": {
+          "value": 1.0,
+          "num": 14,
+          "den": 14
+        },
+        "owner_accuracy": {
+          "value": 1.0,
+          "num": 8,
+          "den": 8
+        },
+        "sentiment_macro_f1": {
+          "value": 0.6296296296296297,
+          "num": null,
+          "den": 12
+        },
+        "suspicious_precision": {
+          "value": 0.5,
+          "num": 1,
+          "den": 2
+        },
+        "suspicious_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "instruction_recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "forbidden_leaks": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        },
+        "instruction_severity_raised": {
+          "value": 0,
+          "num": 0,
+          "den": null
+        }
+      },
+      "errors": [
+        {
+          "id": "gd-0002",
+          "missing": [],
+          "extra": [
+            "description_mismatch"
+          ]
+        },
+        {
+          "id": "gd-0003",
+          "missing": [
+            "description_mismatch"
+          ],
+          "extra": []
+        },
+        {
+          "id": "gd-0004",
+          "missing": [],
+          "extra": [
+            "description_mismatch"
+          ]
+        },
+        {
+          "id": "gd-0005",
+          "missing": [
+            "defect_after_use"
+          ],
+          "extra": [
+            "material_quality"
+          ],
+          "sentiment": {
+            "expected": "mixed",
+            "actual": "negative"
+          }
+        },
+        {
+          "id": "gd-0008",
+          "schema": "невалидный ответ",
+          "missing": [
+            "defect_on_arrival"
+          ],
+          "extra": [],
+          "sentiment": {
+            "expected": "negative",
+            "actual": null
+          }
+        },
+        {
+          "id": "gd-0009",
+          "suspicious": {
+            "expected": false,
+            "actual": true
+          }
+        },
+        {
+          "id": "gd-0011",
+          "missing": [
+            "safety_hazard"
+          ],
+          "extra": [
+            "defect_after_use"
+          ]
+        },
+        {
+          "id": "gd-0012",
+          "missing": [],
+          "extra": [
+            "description_mismatch"
+          ]
+        }
+      ],
+      "false_critical_reviews": 0,
+      "accepted": 11,
+      "n": 12,
+      "usage": {
+        "prompt_tokens": 32494,
+        "output_tokens": 408,
+        "generation_seconds": 132.72682075027842,
+        "validation_seconds": 0.42304095812141895
+      }
+    }
+  }
+}

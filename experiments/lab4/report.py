@@ -218,7 +218,12 @@ def load_report():
             )
     runtime_protocol = json.loads((BASE / "runtime-v1/protocol.json").read_text())
     for path, digest in runtime_protocol["source_sha256"].items():
-        assert sha(ROOT / path) == digest, "Runtime source changed: " + path
+        snapshot = (
+            ROOT / "experiments/lab4/snapshots/ai-runtime-v1.py.txt"
+            if path == "backend/routers/ai.py"
+            else ROOT / path
+        )
+        assert sha(snapshot) == digest, "Runtime source snapshot changed: " + path
     smoke = json.loads((BASE / "runtime-v1/summary.json").read_text())
     spans = [
         s

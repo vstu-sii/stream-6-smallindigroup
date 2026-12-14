@@ -1,0 +1,6 @@
+{
+  "complete": false,
+  "error": "PREFIX_TOKEN_MISMATCH before cached generation; classifier output unchanged",
+  "source_snapshot": "experiments/lab4/revision2/snapshots/prefix_cache-v1.py.txt",
+  "new_generation_calls": 1
+}

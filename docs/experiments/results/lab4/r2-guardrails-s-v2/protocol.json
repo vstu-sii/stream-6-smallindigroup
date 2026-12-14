@@ -1,0 +1,16 @@
+{
+  "source_sha256": {
+    "experiments/lab4/revision2/replay_selected.py": "0108989e0d8bb666131c368b146fa18d3fff05cb750a9c9e6f91b1e6f45cc102",
+    "ml/models/advisory_core.py": "bb6e9e026f5c74017694d6f131c7b0d8fa0d79df32b8408f628cfe9ba47132d6",
+    "ml/models/review_guards.py": "7ae03dcd8cf4a7cf00284cdde59e156de6ffd44b88d5f35f35020bc6c964fb0b",
+    "docs/experiments/results/lab4/r2-instruct-pqr-v1/responses.jsonl": "cf35bae22574dea0dc6960c33a881d359d0199dead1efeebc02bfb7cbd03890c",
+    "docs/experiments/results/lab4/r2-instruct-pqr-v1/protocol.json": "e3751a25b683a548c27752323ca5a9df51b62ee8ba4f84156d461479c53349b3",
+    "tests/evals/thresholds.json": "89103041d14b09bc88cbdb19d7512e26eccc4c0c628b47106cea0273a29b1ea1"
+  },
+  "source_session": "r2-instruct-pqr-v1",
+  "source_arm": "r",
+  "new_generation_calls": 0,
+  "reused_real_generation_calls": 77,
+  "cloud_api_cost_rub": 0,
+  "policy": "Post-hoc application-policy S, same raw R outputs. Severity is explicitly advisory in S internal contract; JSON/code/IDs/root remain strict, not repaired. Text-grounded finite guards contain no record IDs or expected labels. All original R errors remain. Known development benchmark, not independent holdout; fresh HTTP verification follows."
+}

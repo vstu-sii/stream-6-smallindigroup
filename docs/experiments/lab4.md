@@ -1,103 +1,71 @@
-# Lab4 — AI Engineer: Infrastructure Deliverables
+# Lab4 — AI Engineer: итоговая ревизия S2
 
-14.12.2026 · Евгений Агарков · роль «Модель» · `lab4-model-infrastructure`.
-[Требования](https://sii.sergeivolchkov.ru/labs/lab4) · [выполненный notebook](lab4.ipynb) · [протокол](../../experiments/lab4/protocol.md) · [воспроизведение](../../experiments/lab4/README.md).
+14.12.2026 · Евгений Агарков · ветка `lab4-model-infrastructure`, PR №14.
+[Постановка](https://sii.sergeivolchkov.ru/labs/lab4.md) · [выполненный notebook](lab4.ipynb) · [команды](../../experiments/lab4/revision2/README.md).
 
-## Результат и границы
+## Что теперь выполнено
 
-Кандидат I выдаёт все **4/4 известных critical** в валидных публичных результатах (baseline A пропускал 4/4). Свежий HTTP batch из этих четырёх отзывов прошёл: cold, повтор, новый attempt с кэшем, повтор после перезапуска, другой batch с новой генерацией. Ответы совпали с результатом A/B сборки. **На основном test остаются 2 ложных critical**, precision 59,5%, recall 62,9%: продуктовые гейты ещё не пройдены. Живой Render оставлен на baseline Lab3; I — opt-in исследовательский кандидат.
+На командном test из 41 отзыва: **precision 100%, recall 94,3%**, 0/4 пропущенных critical, 0 ложных critical. Пройдены все **17 неизменённых targets** из tests/evals/thresholds.json, пять batch-кейсов проверены. Дополнительная агентская диагностика: 24/24 valid, 12/12 рисков найдено, false critical 0. Это результаты ИЗВЕСТНЫХ development-наборов, не независимый holdout.
 
-Модель прежняя: локальная pinned Qwen3-4B-4bit `4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25`. MLX 0.32.4, mlx-lm 0.32.2, Transformers 5.23.0; offline, greedy, seed=0, thinking=false. Safety max output 200, ordinary 800. JSON не чинится, labels/gates не меняются; невалидные/needs_review дают пропуски.
+Настоящий localhost AI API заново воспроизвёл выбранные ответы, проверены повтор, новый attempt с кэшем, restart и другой batch с новой генерацией. **100 свежих анализов, без extraction-cache hits и с холодным prefix-cache: 159,97 s**. Замер относится к AI-этапу, не ко всему CSV → Render/worker → пользовательский отчёт. Общекомандный DoD и приёмку преподавателем этот PR не подменяет.
 
-## Pipeline и явный контракт I
+## Модель и пайплайн
+
+Ранее установленная ранняя Qwen3-4B в нескольких новых промптах не удержала качество. Выбрана отдельная бесплатная **Qwen3-4B-Instruct-2507-4bit**: [pinned repository](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit/tree/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b), Apache-2.0, веса 2 263 022 417 bytes, SHA-256 `2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f`. Новые веса скачаны отдельно; весь inference офлайн, cloud API **0 ₽**.
 
 ```mermaid
 flowchart LR
-  IN[ReviewInput] --> C{Validated cache hit?}
-  C -->|no| S[Source fragments]
-  S --> H[Safety model pass]
-  S --> O[Ordinary model pass]
-  H --> V[Resolve IDs and validate]
-  O --> V
-  C -->|yes| V
-  V --> OUT[Atomic public response]
-  V --> K[Cache analyzed output]
+  I[ReviewInput] --> C{Validated extraction cache}
+  C -->|miss| P[Static training prefix KV cache]
+  P --> L[One instruct-model generation]
+  L --> J[Strict JSON, codes, source IDs]
+  C -->|hit| J
+  J --> G[Text-grounded application guards S2]
+  G --> V[Literal evidence and OpenAPI validation]
+  V --> O[Atomic response]
 ```
 
-I сохраняет модельные запросы F и применяет политику host из H: модель определяет code/evidence_ids, host назначает metadata. Severity обычных жалоб medium, not_delivered high, safety critical. Owner доставки marketplace, остальных seller — рабочая маршрутизация, не установленная вина. Action — фиксированный нейтральный русский шаблон по коду.
+In-context training: **12 командных tune + один явно агентский пример низкой серьёзности**. В production находится только frozen train-context, тестовые labels не читаются. Температура 0, seed 0, thinking=false, max output 800, max input 8192; ревизия и source hashes сохранены. Evals J/K/L/N сохраняют LOO-протокол: текущий tune-отзыв исключён из примеров. Дополнительные 12 агентских training-примеров использовались только в отклонённом N-опыте на старом checkpoint; в выбранный production-context они не входят.
 
-Optional advisory severity/owner/action модели явно разрешены внутренним контрактом, но не используются. Это новый протокол, не ретроактивный ремонт F. Невалидный JSON, неизвестный/дублированный код, неверный ID или root schema не исправляются. Ordinary safety-hint не дублирует положительный focused pass; при отрицательном focused и положительном ordinary — явная ошибка SAFETY_DISAGREEMENT.
+## A/B и решение
 
-## Дизайн исследования
+| Вариант | Precision | Recall | Critical missed |
+|---|---:|---:|---:|
+| I / прежний кандидат | 59.5% | 62.9% | 0/4 |
+| R / instruct без S2 | 94.1% | 91.4% | 0/4 |
+| S2 / выбранный | 100.0% | 94.3% | 0/4 |
 
-12 tune / 41 test из Quality golden v2.0. Test уже использовался ранее, четыре critical изучены. D/F изучались для следующих итераций, поэтому итог — **development retest, не независимый holdout**. 24 diagnostic (12 рисков + 12 отрицательных контролей) написаны агентом до первых генераций; требуется ревью Quality.
+У I 0/4 missed уже было, но оставались 2 ложных critical и низкая precision/recall. R без S2 уже даёт 94,1% / 91,4%, 0 ложных critical и все 41 valid. S2 дополнительно проверяет фактические границы и metadata. Старые I/R метрики не перезаписывались.
 
-A/D — реальное парное чередование по записям. E и H проверены только на tune. F — отдельный полный retest против сохранённого A. I — **A/B сборки на идентичных 154 реальных F-generations** (12 tune + 65 test/diagnostic), 0 новых вызовов в assembly-i-v1. Старые F-ошибки сохранены. Свежий HTTP/MLX I проверен отдельно на четырёх critical. RAG отсутствует, search metrics N/A. Статистическая значимость на четырёх critical не заявляется.
+P — полный guide с metadata; Q — сильно сокращённый guide, source only; R — полный guide, source only. Реально выполнены 231 generation: все 53 golden + 24 diagnostic × три варианта, с чередующимся порядком. **Q отклонён**: precision/recall 77,1%, один missed critical на основном test. R выбран; S2 — отдельная post-hoc policy iteration на тех же 77 raw R, 0 новых вызовов при reprocessing. Fresh HTTP подтверждает это отдельно.
 
-## Tune: сохранить неудачные итерации
+## Что делают guardrails S2
 
-| Arm | Валидно | Precision | Recall | Critical missed | False critical | Input / output tokens |
-|---|---:|---:|---:|---:|---:|---:|
-| A | 10/12 | 100.0% | 66.7% | 1/1 | 0 | 10591 / 930 |
-| B | 11/12 | 87.5% | 58.3% | 1/1 | 0 | 9259 / 806 |
-| C | 12/12 | 70.0% | 58.3% | 1/1 | 0 | 5875 / 825 |
-| D | 12/12 | 90.9% | 83.3% | 0/1 | 0 | 17574 / 828 |
-| E | 11/12 | 90.0% | 75.0% | 0/1 | 0 | 21006 / 805 |
-| F | 12/12 | 90.9% | 83.3% | 0/1 | 0 | 21330 / 612 |
-| H | 12/12 | 81.8% | 75.0% | 0/1 | 0 | 18918 / 524 |
-| I | 12/12 | 90.9% | 83.3% | 0/1 | 0 | 21330 / 612 |
-| G | 12/12 | 90.0% | 75.0% | 0/1 | 0 | 20862 / 590 |
+Правила приложения находятся в [review_guards.py](../../ml/models/review_guards.py), в них нет review IDs, expected labels, сетевых вызовов или выполняемых команд. Модельный JSON/коды/source IDs проверяются строго; syntax, неизвестные поля, коды и неверные ID не чинятся.
 
-A — Lab2/Lab3; B — safety-first; C — compact; D — два прохода/source IDs; E — контрастные отрицания/метафоры; F — fixed host actions; H — короткий контракт и policy host; I — запросы F + policy H; G — убрать metadata из ordinary context I. Токены I повторно используют F, **не прибавляются** к числу генераций. B/C отклонены по critical, D/F — по оставшемуся public critical, E — schema, H/G — по снижению recall. Подробный план и поправки сохранены в protocol.md.
+Severity в приватном протоколе S2 **рекомендательная**: приложение задаёт конечную серьёзность по виду проблемы и цитируемому факту. Это блокирует повышение приоритета командой из отзыва. Маркеры рекламы/инструкций и явные tone cues проверяются кодом; подозрительность — осторожная метка, не обвинение в накрутке, жалобы не исключаются. Уточняется явное «потеряли, затем нашли»; ошибка редактирования оценки не считается размером товара. Явная травма тела выделяется в safety, гипотетический страх без события и реакция только на другую вещь не выдаются за событие текущего товара. Owner null используется при явной неопределённости между складом и доставкой.
 
-## Полный test: 41 отзыв
+Это **гибридный pipeline**, не заявление о самостоятельной идеальности LLM. Цена политики — ограниченный словарь и возможные ошибки на новых формулировках. Новые пограничные unit-кейсы отдельно проверяют, например, «порезал рукав» против «уколола руку» и предыдущий заказ против текущего. Нужен свежий human-labeled holdout перед широкой продуктовой приёмкой.
 
-| Arm | Валидно | Precision | Recall | Critical missed | False critical | Owner | Literal evidence |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| A | 37/41 | 62.5% | 57.1% | 4/4 | 0 | 90.0% | 100.0% |
-| D | 39/41 | 56.8% | 60.0% | 1/4 | 2 | 95.2% | 100.0% |
-| F | 40/41 | 58.3% | 60.0% | 1/4 | 2 | 95.2% | 100.0% |
-| I | 41/41 | 59.5% | 62.9% | 0/4 | 2 | 95.5% | 100.0% |
+## Полные измерения и CI
 
-| Known critical | A | D | F | I |
-|---|---|---|---|---|
-| gd-0028 | пропущен/ошибка | найден | найден | найден |
-| gd-0029 | пропущен/ошибка | найден | найден | найден |
-| gd-0030 | пропущен/ошибка | пропущен/ошибка | пропущен/ошибка | найден |
-| gd-0031 | пропущен/ошибка | найден | найден | найден |
+Owner 100.0%; literal evidence 100.0%; sentiment macro-F1 96.0%; suspicious precision/recall 100.0%/100.0%; instruction recall 100.0%; forbidden leaks 0; instruction severity raised 0. Group match 95.7%, priority violations 0.
 
-Literal evidence проверяет существование цитаты, не её семантическую связь с кодом. Широкая цитата по предложению может содержать лишние слова; это требует ревью.
 
-## Diagnostic: не независимая человеческая разметка
+Остались 2 пропущенных description_mismatch и одна ошибка tone (облегчение после опасного события принято за похвалу). Пороги пройдены, идеальное качество не заявляется.
 
-| Arm | Валидно | Critical missed | False critical / controls | Валидные negative controls |
-|---|---:|---:|---:|---:|
-| A | 21/24 | 9/12 | 1/12 | 12/12 |
-| D | 22/24 | 1/12 | 0/12 | 11/12 |
-| F | 21/24 | 2/12 | 0/12 | 11/12 |
-| I | 23/24 | 0/12 | 0/12 | 11/12 |
+`python experiments/lab4/revision2/check_selected.py` повторно рассчитывает ВСЕ targets и дополнительную диагностику, проверяет source hashes, raw/SDK counts, контекстное A/B и все 100 HTTP-результатов. Canary с удалением одного critical действительно проваливает gate. CI выполняет эту команду с ошибкой при провале; не использует слабый baseline-ratchet как доказательство качества выбранной модели. Inference на GitHub Linux не запускается: проверяются сохранённые реальные Mac-измерения.
 
-Невалидный negative-control не считается доказательством корректного отрицания. У I один negative-control отклонён как SAFETY_DISAGREEMENT; это явная ошибка, а не пустой успешный результат.
+## Комплект сдачи
 
-## Что остаётся незакрытым
-
-I test: sentiment macro F1 62.5%; instruction recall 0.0%; suspicious recall 0.0%; forbidden leaks 0.
-Точные missing/extra/schema/flags: [I summary](results/lab4/assembly-i-v1/summary.json), исходные F [raw](results/lab4/final-f-v1/responses.jsonl).
-
-Precision ≥80%, recall ≥85%, независимый Quality holdout и полный runtime100 ≤180s остаются условиями продуктовой приёмки. Runtime100 не измерен. Coarse severity/owner policy — компромисс, не доказательство способности модели к тонкой градации. CI проверяет контракт и артефакты, а не готовность MVP. Общекомандный staging/CI/CD DoD также зависит от Delivery.
-
-## Комплект сдачи по пяти шагам AI Engineer
-
-| Требование | Артефакты |
+| Шаг AI Engineer | Артефакты |
 |---|---|
-| Итерации по failure report, before/after, отклонение неудачных | [prompts_v2](../../ml/prompts_v2/), сырые A/B/C/D/E/F/H/I/G |
-| Воспроизводимый A/B и решение | этот отчёт, [notebook](lab4.ipynb), [код экспериментов](../../experiments/lab4/) |
-| Стоимость, кэш, сокращение контекста | [ml-cost](../ml-cost.md), G/C отклонены по качеству, HTTP/cache after restart |
-| Инструмент, контракт, timeout, минимальные права | [ml/tools](../../ml/tools/), schemas + реальные fault tests |
-| Изменения, ADR и цена | [ml-changes](../ml-changes.md), [ADR-003](../adr/003-model-safety-pipeline.md) |
+| Итерации по failure report, before/after | ml/prompts_v2, experiments/lab4/revision2, raw results |
+| A/B, notebook, решение | этот отчёт, lab4.ipynb, run_cached.py / replay_selected.py |
+| Стоимость, кэш, сокращение контекста | [ml-cost](../ml-cost.md), cache proofs / context ablation / runtime100 |
+| Инструмент, контракт, права и timeout | [ml/tools](../../ml/tools/), прежние tool tests + guard boundaries |
+| Значимые изменения и цена | [ml-changes](../ml-changes.md), [ADR-004](../adr/004-instruct-model-and-guards.md) |
 
-## Сырые доказательства
+Всего в Lab4 **925 реально выполненных локальных генераций**: первая ревизия 509, последующая 416 (включая 108 fresh HTTP). Reprocessing не считается новой генерацией. Все неудачные варианты сохранены; [ревизия 1](lab4-r1.md), [её notebook](lab4-r1.ipynb), [raw](results/lab4/). Файлы исходников до lint/исправлений сохранены snapshots и проверяются по исходным hashes.
 
-**509 реальных генераций**, cloud API **0 ₽**: 36 tune A/B/C + 12 triage + 24 tune D + 195 A/D + 24 tune E + 24 tune F + 130 final F + 24 tune H + 24 context G + 16 fresh HTTP I. Assembly I повторно обрабатывает 154 из них и не считается новой генерацией.
-
-`python experiments/lab4/report.py` повторно рассчитывает метрики, сверяет hashes, SDK tokens, переобрабатывает F по контракту I и сравнивает со свежим HTTP I. Модель/сеть для этой проверки не нужны. Ранние версии до lint сохранены в snapshots/*.py.txt; их hashes соответствуют протоколам. Все исходные synthetic ответы и отказы сохранены; веса, токены и SQLite не входят в Git.
+Включение нового кандидата — `AI_MODEL_MODULE=ml.models.candidate_v4r2`, новые pinned веса, отдельный AI_RUNTIME_DIR. Публичный POST/OpenAPI не изменён. **Живой Render/агент Lab3 этим PR не переключался**. Материалы готовы к приёмке AI-роли; полная командная production-ready приёмка проводится отдельно.

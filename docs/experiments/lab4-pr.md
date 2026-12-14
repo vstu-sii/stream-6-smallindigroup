@@ -1,12 +1,16 @@
 ## Описание изменений
 
-Lab4 по роли «Модель» / AI Engineer. Baseline A пропускал 4/4 известных critical; opt-in кандидат I выдаёт 4/4 в валидных публичных результатах. Два прохода, source-ID цитаты, фиксированные права evidence tool, явная политика severity/owner/action, приватный 24h extraction cache. По умолчанию остаётся baseline; работающие Render/Mac-агент не переключались.
+Lab4 по роли «Модель» / AI Engineer, итоговая ревизия S2. Предыдущий I не проходил product targets; теперь на известном 41-review test **precision 100%, recall 94,3%, critical missed/false critical 0**. Все 17 исходных targets из tests/evals/thresholds.json пройдены, пороги не изменены. Дополнительная диагностика: 24/24 valid, 12/12 рисков найдено, 0 ложных critical.
 
-509 реальных локальных генераций, cloud API 0 ₽. Сохранены неудачные A/B/C/D/E/F/H/G и протоколы. A/D — paired inference; F/I — A/B сборки на идентичных 154 реальных F-generations, без приписывания новых вызовов I. Свежий HTTP I batch из четырёх critical прошёл cold/replay/cache/restart/другой batch: все results совпали, SDK 16 generation spans + 8 cache-hit spans.
+Выбран бесплатный pinned Qwen3-4B-Instruct-2507-4bit. Чистая LLM-R уже даёт 94,1% / 91,4%; S2 дополнительно применяет прозрачные text-grounded правила без review IDs/expected labels. Severity модели advisory, конечная priority/metadata защищены приложением. JSON/code/IDs не ремонтируются. Все исходные R/I ошибки сохранены.
 
-- [Отчёт и комплект пяти шагов](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/experiments/lab4.md), [выполненный notebook](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/experiments/lab4.ipynb).
-- [Стоимость](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/ml-cost.md), [решения/цена](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/ml-changes.md), ADR-003.
-- [Воспроизведение](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/experiments/lab4/README.md), ml/prompts_v2, ml/tools, raw/SDK traces в docs/experiments/results/lab4.
+925 реальных локальных генераций, cloud API **0 ₽**, weights/prefix binaries/секреты не публикуются. Новая бесплатная загрузка 2,263 GB. Static-prefix cache содержит только train-context, копируется для каждого review и сохраняется private safetensors. Extraction cache отдельно. Context P→R: −1,03% logical input без регрессии ни одного target; сильная компрессия Q отклонена по качеству.
+
+Свежий HTTP smoke: четыре critical, идемпотентность, новый attempt с cache, restart, другой batch. **100 свежих анализов, 0 extraction hits, cold-prefix timed: 159,97 s**. Это AI-этап; полный CSV-to-report/Render cold start отдельно. Live Render/Mac agent Lab3 не переключались, default baseline прежний, новый module opt-in.
+
+- [Итоговый отчёт](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/experiments/lab4.md), [выполненный notebook](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/experiments/lab4.ipynb).
+- [Стоимость](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/ml-cost.md), [ADR-004 и цена](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/docs/adr/004-instruct-model-and-guards.md).
+- [Команды воспроизведения](https://github.com/vstu-sii/stream-6-smallindigroup/blob/lab4-model-infrastructure/experiments/lab4/revision2/README.md).
 
 ## Тип изменений
 
@@ -19,14 +23,14 @@ Lab4 по роли «Модель» / AI Engineer. Baseline A пропускал
 ## Проверки
 
 - [x] Ruff lint и format
-- [x] 68 локальных backend/tool/cache/pipeline/Quality тестов
-- [x] OpenAPI: 2 документа, 13 примеров
-- [x] Notebook выполнен: 6 code cells, 0 errors; новые model calls не выполняет
-- [x] report.py пересчитывает метрики, сверяет hashes/SDK counters и reprocessing с fresh HTTP
-- [ ] Docker build: GitHub CI
+- [x] 81 локальный backend/tool/cache/guard/Quality test
+- [x] Все unchanged PRD targets + extra diagnostic + regression canary
+- [x] Source/raw/SDK hashes и все 100 fresh HTTP результатов проверены офлайн
+- [x] Notebook выполнен без ошибок, новых model calls при выполнении нет
+- [ ] CI и Docker build нового коммита
 
 ## Дополнительная информация
 
-Stacked PR: base `lab3-model-prototype`, зависит от #13 и далее #12. Модель/веса/SQLite/секреты не публикуются, новых платных ресурсов нет.
+Stacked PR: base lab3-model-prototype, зависит от #13/#12. Model binary не включён в Docker/репозиторий. Новый opt-in: AI_MODEL_MODULE=ml.models.candidate_v4r2, новые pinned веса, отдельный runtime и новые attempt keys.
 
-Это development retest после изучения test-ошибок, не независимый holdout. Diagnostic написан агентом, нужен Quality review. **2 ложных critical на основном test, precision 59,5%, recall 62,9%**; продуктовые пороги не достигнуты, runtime100 не измерен. Coarse severity/owner назначает host, а не модель. C/G сокращали контекст с потерей recall и отклонены; принятая оптимизация — кэш без изменения results. Кандидат не включается в живой сервис автоматически.
+Это известный development benchmark: test/diagnostic использовались при разработке, нужен новый human-labeled holdout. S2 — гибридный pipeline с ограниченными эвристиками, не безошибочная самостоятельная LLM. Остаются 2 пропущенных description_mismatch и одна ошибка tone. Общекомандный production-ready DoD/приёмка человеком отдельно.
